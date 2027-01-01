@@ -1,0 +1,168 @@
+import * as T from 'three'
+const V=T.Vector3
+export function face(mesh,i,placement){
+ const group=new T.Group()
+ const shape=mesh.geometry
+ const black=new T.MeshStandardMaterial({color:0x100b10,roughness:.34})
+ const stitch=new T.MeshStandardMaterial({color:0x140b11,roughness:.88})
+ const sphere=new T.SphereGeometry(1,32,20)
+ const [unit,y0,x0]=placement??[[.001,.004,.006],[.00084,-.006,-.005],[.00092,.002,0],[.0007,-.011,0],[.00086,-.011,0],
+ [.001,0,0],[.00097,.002,0],[.00081,-.005,0],[.00084,.013,0],[.001,-.004,0],[.00074,-.009,0],[.00062,-.024,0],[.001,0,0],
+ [.00093,-.008,0],[.00085,-.001,0],[.00085,-.001,0],[.00076,-.019,0]][i]
+ function point(x,y,h){
+  const origin=new V(x0+x*unit,y0+y*unit,.1)
+  const p=new T.Raycaster(origin,new V(0,0,-1)).intersectObject(mesh,false)[0].point
+  // Keep both eyes at the same depth over the uneven peel and grape clusters.
+  if(i===6||i===10){
+   const r=i===6?.047:.020
+   p.z=r-(p.x*p.x+(p.y-y0)**2)/(2*r)
+   if(i===10)p.z+=.001
+  }
+  p.z+=h*unit+(i===4?.0012:i>=13&&i<=16?.00065:i>=17?.00035:0)
+  return p
+ }
+ function bead(parent,mat,pos,size){
+  const m=new T.Mesh(sphere,mat);m.position.copy(pos);m.scale.setScalar(size);parent.add(m);return m
+ }
+ function surfaceTrack(x0,y0,h){
+  // Sample the wool once so a glance follows the surface without per-frame raycasts.
+  const grid=Array.from({length:5},(_,row)=>Array.from({length:5},(_,col)=>
+   point(x0+(col-2)*1.45,y0+(row-2)*1.05,h)))
+  const temp=new V()
+  return (gaze,pos)=>{
+   const x=2+2*gaze.x,y=2+2*gaze.y
+   const j=Math.min(3,Math.floor(x)),k=Math.min(3,Math.floor(y))
+   pos.lerpVectors(grid[k][j],grid[k][j+1],x-j)
+   temp.lerpVectors(grid[k+1][j],grid[k+1][j+1],x-j)
+   pos.lerp(temp,y-k)
+  }
+ }
+ function line(parent,a,b){
+  const segment=new T.Mesh(new T.CapsuleGeometry(1.08*unit,a.distanceTo(b),8,16),stitch)
+  segment.position.lerpVectors(a,b,.5)
+  segment.quaternion.setFromUnitVectors(new V(0,1,0),b.clone().sub(a).normalize())
+  parent.add(segment)
+ }
+ const eyes=[-1,1].map(sign=>{
+  const track=surfaceTrack(sign*12,0,.45)
+  const eye=bead(group,black,new V(),3.85*unit)
+  eye.castShadow=true
+  const brow=new T.Group()
+  group.add(brow)
+  line(brow,new V(-2.15*unit,0,0),new V(2.15*unit,0,0))
+  const browTrack=surfaceTrack(sign*11,6.8,1.4)
+  brow.rotation.z=-sign*.42
+  const pinch=new T.Group()
+  group.add(pinch)
+  for(const y of [-1,1])line(pinch,new V(sign*2.6,y*2.6,0).multiplyScalar(unit),new V(-sign*2.3,0,0).multiplyScalar(unit))
+  return (gaze,closed,alarm,hurt)=>{
+   pinch.visible=hurt;eye.visible=!hurt
+   track(gaze,pinch.position);pinch.position.z+=1.3*unit
+   browTrack(gaze,brow.position)
+   brow.visible=alarm>.01
+   brow.scale.setScalar(alarm)
+   eye.scale.x=3.85*unit*(1+.10*alarm)
+   track(gaze,eye.position)
+   eye.scale.y=3.85*unit*(1-.92*closed)*(1+.23*alarm)
+   eye.scale.z=unit*(.87-.56*closed)*3.85
+  }
+ })
+ const radius=1.12*unit
+ function smile(spread,lift){
+  // Fit one smooth arc through the wool instead of tracing individual bumps.
+  const end=-6.1+1.45*lift, mid=-7.25+.12*lift, w=4.35+2.35*spread
+  const left=point(-w,end,1.48),right=point(w,end,1.48)
+  const control=point(0,mid,1.48).multiplyScalar(2).addScaledVector(left,-.5).addScaledVector(right,-.5)
+  const curve=new T.QuadraticBezierCurve3(left,control,right)
+  return {tube:new T.TubeGeometry(curve,40,radius,18,false),ends:[left,right]}
+ }
+ const base=smile(0,0),spread=smile(1,0),wide=smile(1,1)
+ for(const key of ['position','normal'])base.tube.morphAttributes[key]=[spread.tube.attributes[key],wide.tube.attributes[key]]
+ const lips=new T.Group()
+ group.add(lips)
+ const trackMouth=surfaceTrack(0,-7.25,1.48)
+ const origin=point(0,-7.25,1.48)
+ const caps=base.ends.map(pos=>bead(lips,stitch,pos,radius))
+ const mouth=new T.Mesh(base.tube,stitch);mouth.castShadow=true;lips.add(mouth)
+ mesh.add(group)
+ const smileGroup=new T.Group()
+ smileGroup.position.copy(origin)
+ for(const part of [mouth,...caps])lips.remove(part)
+ lips.add(smileGroup)
+ const localSmile=new T.Group()
+ localSmile.position.copy(origin).negate()
+ localSmile.add(mouth,...caps);smileGroup.add(localSmile)
+ const loop=new T.EllipseCurve(0,0,2.1,2.65,0,2*Math.PI)
+ const ring=new T.CatmullRomCurve3(loop.getPoints(48).slice(0,-1).map(p=>new V(p.x,p.y,0)),true)
+ const gasp=new T.Mesh(new T.TubeGeometry(ring,64,1.04,16,true),stitch)
+ gasp.position.copy(origin);gasp.castShadow=true;lips.add(gasp)
+ const flat=new T.Group()
+ lips.add(flat);flat.position.copy(origin)
+ line(flat,new V(-3.6*unit,0,0),new V(3.6*unit,0,0))
+ const happy=new T.Group()
+ happy.position.copy(origin);lips.add(happy)
+ const outline=new T.Shape()
+ outline.moveTo(-5,2.4)
+ outline.quadraticCurveTo(0,1.7,5,2.4)
+ outline.bezierCurveTo(6,2.6,5,-4.2,0,-4.2)
+ outline.bezierCurveTo(-5,-4.2,-6,2.6,-5,2.4)
+ const grinPath=new T.CatmullRomCurve3(outline.getSpacedPoints(56).slice(0,-1).map(p=>new V(p.x,p.y,0)),true)
+ const grinLoop=new T.Mesh(new T.TubeGeometry(grinPath,80,1.04,16,true),stitch)
+ grinLoop.castShadow=true
+ happy.add(grinLoop)
+ let alarm=0,last=0
+ const gaze=new T.Vector2(),from=new T.Vector2(),to=new T.Vector2()
+ let start=0,travel=400,next=performance.now()+2000+Math.random()*4800
+ function glance(now){
+  if(now>=next){
+   from.copy(gaze)
+   const choice=Math.random()
+   if(choice<.42)to.set(i?-.94:.94,i?.36:-.36)
+   else if(choice<.57)to.set(0,0)
+   else to.set(Math.random()*1.8-.9,Math.random()*1.4-.68)
+   start=now;travel=260+Math.random()*240
+   next=start+travel+4400+Math.random()*6000
+  }
+  gaze.lerpVectors(from,to,T.MathUtils.smootherstep(now,start,start+travel))
+ }
+ let blink=performance.now()+3200+Math.random()*5200, grin=performance.now()+4000+Math.random()*8700
+ let duration=1900
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ return (now,held=false,hurt=false,joyUntil=0)=>{
+  const left=joyUntil-now
+  const joy=held||hurt?0:T.MathUtils.smootherstep(left,0,170)*T.MathUtils.smootherstep(1350-left,0,145)
+  happy.visible=joy>0
+  happy.scale.set(unit,unit*joy,unit)
+  flat.visible=hurt
+  if(hurt)alarm=0
+  const elapsed=Math.min(60,now-last)
+  last=now
+  alarm=T.MathUtils.clamp(alarm+elapsed*(held?1/160:-1/390),0,1)
+  const worry=reduced.matches?Number(held):T.MathUtils.smootherstep(alarm,0,1)
+  smileGroup.scale.setScalar(1-worry)
+  smileGroup.visible=!happy.visible&&!hurt&&worry<.99
+  gasp.visible=worry>.01
+  gasp.scale.setScalar(unit*worry)
+  gasp.position.y=origin.y+unit*.5
+  group.visible=mesh.geometry===shape
+  const b=(now-blink)/210,s=(now-grin)/duration
+  if(b>1)blink=now+(Math.random()<.12?125:4300+Math.random()*6400)
+  if(s>1){grin=now+7300+Math.random()*9900;duration=1600+Math.random()*1900}
+  const moving=held||hurt||left>0||alarm>0||(!reduced.matches&&(b>=0||s>=0||now>=next||now<=start+travel))
+  const closed=reduced.matches?0:Math.sin(Math.PI*T.MathUtils.clamp(b,0,1))**2
+  if(reduced.matches)gaze.set(0,0)
+  else glance(now)
+  for(const moveEye of eyes)moveEye(gaze,closed*(1-worry)*(1-joy),worry,hurt)
+  trackMouth(gaze,lips.position)
+  lips.position.sub(origin)
+  // The corners spread first, then lift. They relax more slowly.
+  const ease=T.MathUtils.smootherstep
+  const width=reduced.matches?.35:ease(s,0,.26)*(1-ease(s,.56,1))
+  const lift=reduced.matches?.35:ease(s,.065,.34)*(1-ease(s,.5,.94))
+  mouth.morphTargetInfluences[0]=width-lift
+  mouth.morphTargetInfluences[1]=lift
+  caps.forEach((cap,j)=>cap.position.copy(base.ends[j]).multiplyScalar(1-width)
+   .addScaledVector(spread.ends[j],width-lift).addScaledVector(wide.ends[j],lift))
+  return moving
+ }
+}

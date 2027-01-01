@@ -1,0 +1,133 @@
+"""Feltify a static model into an editable Blender scene and a web asset."""
+import argparse,os,sys
+from pathlib import Path
+import bpy
+from mathutils import Vector
+from felting import rebuild,export
+
+cli=argparse.ArgumentParser(description=__doc__)
+cli.add_argument('--wool-tint',nargs=3,type=float,metavar=('R','G','B'))
+cli.add_argument('--wrap',action='store_true',help='Bridge open leaf surfaces before felting')
+cli.add_argument('--scan',action='store_true')
+cli.add_argument('--dragon-face',action='store_true')
+cli.add_argument('--orient',nargs=3,type=float,default=(0,0,0),metavar=('X','Y','Z'))
+cli.add_argument('input',type=Path)
+cli.add_argument('--output',type=Path)
+cli.add_argument('--density',type=float,default=1)
+cli.add_argument('--seed',type=int,default=915)
+cli.add_argument('--voxel-mm',type=float,default=1.1)
+cli.add_argument('--color',help='Override the dye with a six-digit hex color')
+args=cli.parse_args()
+if not .6<=args.voxel_mm<=3 or not .1<=args.density<=2:cli.error('Voxel size must be 0.6 to 3 mm. Density must be 0.1 to 2.')
+src=args.input.expanduser().resolve(strict=True)
+directory=args.output or src.parent/(src.stem+' - felt')
+directory.mkdir(exist_ok=True,parents=True)
+bpy.ops.wm.read_factory_settings(use_empty=True)
+ext=src.suffix.lower()
+if ext in ['.glb','.gltf']:bpy.ops.import_scene.gltf(filepath=str(src))
+elif ext=='.obj':bpy.ops.wm.obj_import(filepath=str(src))
+elif ext=='.stl':bpy.ops.wm.stl_import(filepath=str(src))
+elif ext=='.ply':bpy.ops.wm.ply_import(filepath=str(src))
+elif ext=='.fbx':bpy.ops.import_scene.fbx(filepath=str(src))
+else:cli.error('Choose a GLB, glTF, OBJ, FBX, STL or PLY mesh.')
+scene=bpy.context.scene
+deps=bpy.context.evaluated_depsgraph_get()
+parts=[]
+for obj in list(scene.objects):
+ if obj.type!='MESH':continue
+ mesh=bpy.data.meshes.new_from_object(obj.evaluated_get(deps),depsgraph=deps)
+ if not mesh.polygons:continue
+ from mathutils import Matrix
+ from math import radians
+ x,y,z=map(radians,args.orient)
+ mesh.transform(Matrix.Rotation(y,4,'Y') @ Matrix.Rotation(x,4,'X') @ Matrix.Rotation(z,4,'Z') @ obj.matrix_world)
+ part=bpy.data.objects.new('Form',mesh)
+ parts.append(part)
+if not parts:cli.error('No mesh surfaces found')
+for o in list(scene.objects):bpy.data.objects.remove(o,do_unlink=True)
+for part in parts:scene.collection.objects.link(part);part.select_set(True)
+o=parts[0];bpy.context.view_layer.objects.active=o
+if len(parts)>1:bpy.ops.object.join()
+bpy.ops.object.origin_set(type='ORIGIN_GEOMETRY',center='BOUNDS')
+o.name=src.stem
+o.location=(0,0,0)
+o.scale=(.096/max(o.dimensions),)*3
+bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+if args.color:
+ rgb=bytes.fromhex(args.color.strip('#'))
+ if len(rgb)!=3:cli.error('Use six hex digits.')
+ mat=bpy.data.materials.new('Dye');mat.diffuse_color=(*(pow(v/255,2.2) for v in rgb),1)
+ mat.use_nodes=True;mat.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=mat.diffuse_color
+ o.data.materials.clear();o.data.materials.append(mat)
+if args.scan:
+ for mat in o.data.materials:
+  nodes=mat.node_tree.nodes
+  bs=next(n for n in nodes if n.type=='BSDF_PRINCIPLED')
+  if o.data.color_attributes.get("Color"):continue
+  im=next(n for n in nodes if n.type=='TEX_IMAGE' and n.image.colorspace_settings.name=='sRGB')
+  mat.node_tree.links.new(im.outputs[0],bs.inputs[0])
+ o['wool_scale']=.59
+if args.wrap:o['wrap_leaves']=True
+pigment=rebuild(o,args.seed,args.voxel_mm*.001)
+if args.wool_tint:
+ import numpy as np
+ pigment=np.clip(pigment*np.asarray(args.wool_tint),0,1)
+ o.data.color_attributes['Pigment'].data.foreach_set('color',np.column_stack([pigment,np.ones(len(pigment))]).astype('f').ravel())
+if args.scan and src.stem=='lettuce-raw':
+ # Press the central leaf smooth under the stitches. Lift the darkest
+ # scan shadows here so the black eyes remain visible under studio light.
+ import numpy as np
+ m=o.data
+ p=np.array([v.co[:] for v in m.vertices])*1000
+ x,y,z=p.T
+ r=np.hypot(x,(z-13)*1.15)
+ w=np.clip((25-r)/11,0,1)*np.clip(-y/15,0,1)
+ w=w*w*(3-2*w)
+ y[:]=y*(1-w)+w*(-38+r*r/90)
+ m.vertices.foreach_set('co',(p*.001).astype('f').ravel())
+ m.update()
+ pigment=np.clip(pigment**.80+w[:,None]*[.052,.089,.016],0,1)
+ m.color_attributes['Pigment'].data.foreach_set('color',np.column_stack([pigment,np.ones(len(pigment))]).astype('f').ravel())
+if args.scan and src.stem=='pineapple1-raw':
+ # Preserve scanned color gradients. Card the crown with greener wool.
+ import numpy as np
+ z=np.array([v.co.z for v in o.data.vertices])
+ crown=np.clip((z+.003)/.007,0,1)[:,None]
+ pigment*=1+crown*(np.array([.38,1.36,.74])-1)
+ pigment+=crown*np.array([.006,.035,.003])
+ pigment=np.clip(pigment,0,1)
+ o.data.color_attributes['Pigment'].data.foreach_set('color',np.column_stack([pigment,np.ones(len(pigment))]).astype('f').ravel())
+if args.dragon_face:
+ # Needle the front scales into the pink wool, feathering the edge.
+ import numpy as np
+ g=o.data
+ for v in g.vertices:
+  x,y,z=v.co
+  if y>-.012:continue
+  d=(x/.021)**2+((z+.011)/.015)**2
+  w=np.clip((1.4-d)/.76,0,1)
+  w=w*w*(3-2*w)
+  if w==0:continue
+  v.co.y+=float(w*(-.0308+15*x*x+13*(z+.011)**2-y))
+  c=pigment[v.index]
+  pink=np.array([.94,.07,.28])*(.87+.13*c[0])
+  pigment[v.index]=c*(1-w)+pink*w
+ g.color_attributes['Pigment'].data.foreach_set('color',np.column_stack([pigment,np.ones(len(pigment))]).astype('f').ravel())
+ g.update()
+export(o,pigment,directory/(src.stem+'.felt'),args.seed,args.density)
+scene.render.engine='CYCLES';scene.cycles.samples=24
+scene.world=bpy.data.worlds.new('Graphite');scene.world.color=(.042,.04,.04)
+for p,energy,col in [((-.22,-.15,.19),2.8,(1,.9,.82)),((.16,.18,.11),4,(1,.78,.56)),((.2,-.16,.1),.42,(.8,.87,1))]:
+ bpy.ops.object.light_add(type='AREA',location=p)
+ lamp=bpy.context.object;lamp.rotation_euler=(-lamp.location).to_track_quat('-Z','Y').to_euler()
+ lamp.data.energy=energy;lamp.data.color=col;lamp.data.size=.17
+bpy.ops.object.camera_add(location=(.11,-.24,.105))
+scene.camera=bpy.context.object;scene.camera.rotation_euler=(-scene.camera.location).to_track_quat('-Z','Y').to_euler()
+scene.camera.data.clip_start=.001
+scene.render.resolution_x=scene.render.resolution_y=1024
+for area in bpy.context.screen.areas:
+ if area.type=='VIEW_3D':
+  area.spaces.active.region_3d.view_perspective='CAMERA'
+  area.spaces.active.clip_start=.001
+bpy.ops.wm.save_as_mainfile(filepath=str(directory/(src.stem+'.blend')))
+print(directory)

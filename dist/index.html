@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Felt friends</title>
+<link rel="icon" href="data:,">
+<style>body{background:#131716;margin:0;overflow:hidden}canvas{touch-action:none;cursor:grab;display:block}canvas:active{cursor:grabbing}#status{text-align:center;color:#fff;pointer-events:none;width:100%;font:16px system-ui;position:fixed;top:44%}#picker{bottom:max(3.5vh,env(safe-area-inset-bottom),14px);color:#fff3e2;font:500 14px system-ui,sans-serif;position:fixed;left:50%;transform:translate(-50%)}#picker-toggle,nav{-webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);background:#231c18f0;border:1px solid #fff4df36;box-shadow:0 5px 22px #0003}button{font:inherit;color:inherit;cursor:pointer;white-space:nowrap;background:0 0;border:none;border-radius:24px;align-items:center;gap:8px;transition:background .15s,color .15s;display:flex}button:focus-visible{outline-offset:2px;outline:2px solid #ffd590}#picker-toggle{gap:10px;height:44px;padding:0 16px}#picker-toggle:hover{background:#372d26}#picker-toggle svg{transition:transform .16s}#picker-toggle[aria-expanded=true] svg{transform:rotate(180deg)}#swatches{padding-left:4px;display:flex}#swatches:empty{display:none}#swatches i{border:1.5px solid #30251e;border-radius:50%;width:13px;height:13px;margin-left:-4px}#count{font-variant-numeric:tabular-nums;color:#e6d7c5;font-size:12px}nav:not([hidden]){box-sizing:border-box;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bcaa96 transparent;border-radius:22px;grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr));gap:6px;width:min(854px,94vw);max-height:42dvh;padding:12px;display:grid;position:absolute;bottom:calc(100% + 10px);left:50%;overflow:auto;transform:translate(-50%)}nav button{background:#ffffff0b;gap:6px;height:42px;padding:0 9px;font-size:13px}nav button:before{content:"";background:var(--fruit);border-radius:50%;flex-shrink:0;width:11px;height:11px;box-shadow:inset 0 0 0 1px #46271726}nav button:after{content:"+";color:#d5c4b3;margin-left:auto;font-size:16px}nav button:hover{background:#ffffff20}nav button[aria-pressed=true]{color:#392622;background:#fff1dd}nav button[aria-pressed=true]:after{content:"✓";color:#754532;font-size:13px}nav button:disabled{opacity:.58;cursor:wait}nav button[aria-busy=true]:after{content:"…"}#picker[data-mode=blocked] nav button:disabled{filter:grayscale();opacity:.42;cursor:not-allowed}#picker[data-mode=blocked] nav button:disabled:after{content:""}#retest[hidden],#meter:empty{display:none}#notice{color:#fff2db;z-index:2;background:#241b16eb;border-radius:18px;justify-content:center;align-items:center;gap:10px;max-width:92vw;font:13px system-ui;display:flex;position:fixed;top:12px;left:50%;transform:translate(-50%)}#meter:not(:empty){padding:10px 14px}#retest{color:#422815;background:#f8deb2;margin-right:5px;padding:6px 12px}nav:not([hidden]){max-height:min(65dvh,100dvh - 155px)}@media (width<=400px){nav button{gap:6px;padding:0 9px;font-size:12px}}@media (prefers-reduced-motion:reduce){button,#picker-toggle svg{transition:none}}</style>
+  <script type="module" crossorigin src="/assets/index-C0UwbAz9.js"></script>
+</head>
+<body>
+<canvas aria-label="Felt friends. Drag to lift, shift-drag to turn, double-click to inspect."></canvas>
+<div id="status" role="status"></div>
+<div id="notice"><span id="meter" role="status"></span><button hidden id="retest">Retest</button></div>
+<div id="picker">
+ <button id="picker-toggle" type="button" aria-expanded="false" aria-controls="fruit-list">
+  <span id="swatches" aria-hidden="true"></span>Produce <span id="count"></span>
+  <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+   <path d="M1.5 8 6 3.5 10.5 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+ </button>
+ <nav id="fruit-list" aria-label="Choose produce" hidden></nav>
+</div>
+<div id="loading" hidden></div>
+<script>
+{
+ const picker=document.getElementById('picker')
+ const toggle=document.getElementById('picker-toggle')
+ const list=document.getElementById('fruit-list')
+ const count=document.getElementById('count')
+ const swatches=document.getElementById('swatches')
+ function expand(open){
+  list.hidden=!open
+  update()
+  toggle.setAttribute('aria-expanded',String(open))
+ }
+ toggle.addEventListener('click',()=>expand(list.hidden))
+ document.addEventListener('pointerdown',e=>{
+  if(!list.hidden&&!picker.contains(e.target)&&!e.target.closest('#notice, #credit'))expand(false)
+ })
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!list.hidden){expand(false);toggle.focus()}
+ })
+ document.addEventListener('focusin',e=>{
+  if(!picker.contains(e.target)&&!e.target.closest('#notice, #credit'))expand(false)
+ })
+ function update(){
+  const selected=Array.from(list.querySelectorAll('[aria-pressed=true]'))
+  picker.dispatchEvent(new CustomEvent("selection",{detail:list.hidden?[]:selected.map(b=>b.textContent)}))
+  count.textContent=selected.length+' / '+list.childElementCount
+  swatches.replaceChildren(...selected.slice(0,3).map(button=>{
+   const dot=document.createElement('i')
+   dot.style.background=button.style.getPropertyValue('--fruit')
+   return dot
+  }))
+ }
+ new MutationObserver(update).observe(list,{childList:true,subtree:true,attributeFilter:['aria-pressed']})
+}
+</script>
+<aside id="credit" hidden style="position:fixed;top:8px;right:10px;color:white;background:#211b18ed;padding:8px 12px;border-radius:10px;font:12px/1.5 system-ui;max-width:80vw;max-height:18dvh;overflow:auto"></aside>
+</body>
+</html>
