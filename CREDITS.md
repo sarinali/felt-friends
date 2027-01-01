@@ -24,7 +24,7 @@ The current fig, grapefruit slice, guava and pomelo use new geometry made for Fe
 | Cauliflower | [Cauliflower](https://sketchfab.com/3d-models/cauliflower-d2ba8154fb1a4303928d657beeb2b8f2) · Sketchfab | ruda5 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |  |
 | Cherry | [Red Cherry Pair](https://mint.gg/free-3d-models/red-cherry-pair) · Mint | Mint | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Separated one cherry from the pair. |
 | Coconut | [Coconut Scan](https://sketchfab.com/3d-models/coconut-scan-391f78a904c64c36b3ff78cc4b0cd018) · Sketchfab | vslite | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |  |
-| Corn | [Peeled Corn Mesh](https://sketchfab.com/3d-models/peeled-corn-mesh-6ae3b4f8864e4174baacb350231c054f) · Sketchfab | eora 3D | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |  |
+| Corn | [Peeled Corn Mesh](https://sketchfab.com/3d-models/peeled-corn-mesh-6ae3b4f8864e4174baacb350231c054f) · Sketchfab | eora 3D | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Added overlapping husk leaves and individual kernels. |
 | Cucumber | [food_produce_cucumber_a01](https://huggingface.co/datasets/nvidia/simready-assets/tree/main/food_produce_cucumber_a01) · SimReady | NVIDIA | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |  |
 | Dragon fruit | [Pink Dragon Fruit](https://mint.gg/free-3d-models/pink-dragon-fruit) · Mint | Mint | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |  |
 | Durian | [Spiky Durian](https://mint.gg/free-3d-models/spiky-durian) · Mint | Mint | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Sculpted the spikes. |
@@ -47,7 +47,7 @@ The current fig, grapefruit slice, guava and pomelo use new geometry made for Fe
 | Mushroom | [Mushroom (Photogrammetry)](https://sketchfab.com/3d-models/mushroom-photogrammetry-299a471769584830b5bb14cf879a16fb) · Sketchfab | Meshfinder | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |  |
 | Nectarine | [Nectarine Trnio](https://sketchfab.com/3d-models/nectarine-trnio-e7bd52ef34b64c07920061c70fd0dd6c) · Sketchfab | Moshe Caine | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Added a leaf. |
 | Onion | [Yellow Onion](https://polyhaven.com/a/yellow_onion) · Poly Haven | Kuutti Siitonen | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |  |
-| Orange | [Orange Scanning by CR-Scan Lizard](https://sketchfab.com/3d-models/orange-scanning-by-cr-scan-lizard-ac206c0833694797bdb0f4d5e930cb50) · Sketchfab | CR-Scan Lizard | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |  |
+| Orange slice | [Orange wedge](https://github.com/sarinali/felt-friends/blob/main/tools/feltify/wedges.py) | Felt Friends | Original work |  |
 | Papaya | [Papaya Half](https://mint.gg/free-3d-models/papaya-half) · Mint | Mint | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |  |
 | Passion fruit | [Passion Fruit](https://mint.gg/free-3d-models/passion-fruit) · Mint | Mint | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Smoothed the center and darkened the rind. |
 | Peach | [Ripe Peach](https://mint.gg/free-3d-models/ripe-peach) · Mint | Mint | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |  |

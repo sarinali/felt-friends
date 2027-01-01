@@ -35,7 +35,8 @@ function filter() {
       name.textContent = r.name
       li.append(name)
       if (r.earlier) li.append('Felt Friends created the current shape. Earlier model · ')
-      li.append(link(r.title, r.url), ' by ' + r.artist + ' · ', licenseLink(r.license))
+      li.append(link(r.title, r.url), ' by ' + r.artist)
+      if (r.license !== 'Original') li.append(' · ', licenseLink(r.license))
       const details = document.createElement('small')
       details.textContent = [r.site, r.note].filter(Boolean).join(' · ')
       li.append(details)

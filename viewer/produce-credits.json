@@ -66,13 +66,13 @@
     "note": ""
   },
   {
-    "name": "Orange",
-    "slug": "orange2",
-    "title": "Orange Scanning by CR-Scan Lizard",
-    "artist": "CR-Scan Lizard",
-    "url": "https://sketchfab.com/3d-models/orange-scanning-by-cr-scan-lizard-ac206c0833694797bdb0f4d5e930cb50",
-    "site": "Sketchfab",
-    "license": "CC BY 4.0",
+    "name": "Orange slice",
+    "slug": "orange-slice",
+    "title": "Orange wedge",
+    "artist": "Felt Friends",
+    "url": "https://github.com/sarinali/felt-friends/blob/main/tools/feltify/wedges.py",
+    "site": "GitHub",
+    "license": "Original",
     "earlier": false,
     "note": ""
   },
@@ -272,7 +272,7 @@
     "site": "Sketchfab",
     "license": "CC BY 4.0",
     "earlier": false,
-    "note": ""
+    "note": "Added overlapping husk leaves and individual kernels."
   },
   {
     "name": "Pear",

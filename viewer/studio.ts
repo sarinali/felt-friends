@@ -229,7 +229,7 @@ async function character(id: number): Promise<Model> {
   const [, file, , build] = species[id]
   const response = await fetch('/sources/' + file + '.bin')
   if (!response.ok) throw Error(file)
-  const { geometry, fibers, felt } = unpack(await response.arrayBuffer(), key, rim, fill)
+  const { geometry, fibers, felt } = unpack(await response.arrayBuffer(), key, rim, fill, file)
   const mesh = new T.Mesh(geometry, felt)
   mesh.add(fibers)
   mesh.castShadow = mesh.receiveShadow = true
@@ -261,7 +261,11 @@ async function character(id: number): Promise<Model> {
   mesh.matrixAutoUpdate = false
 
   try {
-    setName(item, localStorage.getItem('felt.name.' + file))
+    const saved = localStorage.getItem('felt.name.' + file)
+    setName(
+      item,
+      saved ?? (file === 'orange-slice' ? localStorage.getItem('felt.name.orange2') : null),
+    )
   } catch {}
   return item
 }
@@ -398,24 +402,25 @@ async function toggle(id: number, button: HTMLButtonElement, initial = false) {
         { 18: 0.045, 19: 0.025, 22: 0.033, 23: 0.028, 24: 0.018 }[id] ??
         [0.037, 0.0315, 0.026, 0.026, 0.036][id] ??
         Math.min(o.radius * 0.94, o.height * 0.94)
-      const collider = market.includes(species[id])
-        ? produceHull(o)
-        : species[id][1] === 'ginger'
-          ? R.ColliderDesc.roundCuboid(0.007, 0.032, 0.002, 0.008)
-          : id === 29 || id === 31
-            ? R.ColliderDesc.roundCuboid(
-                (0.029 * species[id][3]) / 0.92,
-                (0.03 * species[id][3]) / 0.92,
-                0.002,
-                0.008,
-              )
-            : id === 3
-              ? R.ColliderDesc.roundCuboid(0.031, 0.005, 0.002, 0.011).setTranslation(
-                  0,
-                  0.016 - o.height,
-                  0,
+      const collider =
+        market.includes(species[id]) || species[id][1] === 'orange-slice'
+          ? produceHull(o)
+          : species[id][1] === 'ginger'
+            ? R.ColliderDesc.roundCuboid(0.007, 0.032, 0.002, 0.008)
+            : id === 29 || id === 31
+              ? R.ColliderDesc.roundCuboid(
+                  (0.029 * species[id][3]) / 0.92,
+                  (0.03 * species[id][3]) / 0.92,
+                  0.002,
+                  0.008,
                 )
-              : R.ColliderDesc.ball(r).setTranslation(0, r - o.height, 0)
+              : id === 3
+                ? R.ColliderDesc.roundCuboid(0.031, 0.005, 0.002, 0.011).setTranslation(
+                    0,
+                    0.016 - o.height,
+                    0,
+                  )
+                : R.ColliderDesc.ball(r).setTranslation(0, r - o.height, 0)
       if (!collider) {
         world.removeRigidBody(body)
         throw Error('Invalid collision hull')

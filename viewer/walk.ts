@@ -117,7 +117,11 @@ export function joints(mesh: T.Mesh, i: number, placement?: Anchors) {
       mesh.geometry,
       new V(
         x,
-        i === 17 || i === 20 || i === 56 || i === 45 ? -14 : -base + (i === 42 ? 18 : 10),
+        i === 24
+          ? -40
+          : i === 17 || i === 20 || i === 56 || i === 45
+            ? -14
+            : -base + (i === 42 ? 18 : 10),
         -1,
       ),
       legRadius / mesh.scale.x,
@@ -144,6 +148,8 @@ export function walker(mesh: T.Mesh, i: number, placement?: Anchors) {
   const standingHeight = 10.5 * scale + legRadius
   let settle = 0.55
   const anchors: ReturnType<typeof joints> = (mesh.userData.anchors ??= joints(mesh, i, placement))
+  // Bring the arms forward so the corn husk does not hide them.
+  const reachForward = i === 24 ? 0.58 : 0
   const sides = anchors.map((anchor) => ({
     ...anchor,
     angle: 0.42,
@@ -433,8 +439,8 @@ export function walker(mesh: T.Mesh, i: number, placement?: Anchors) {
       )
       joint.swing = T.MathUtils.damp(joint.swing, 0.73 * step + 0.18 * sway + flap * 0.3, 18, dt)
       joint.trail = T.MathUtils.damp(joint.trail, joint.swing + wave * 0.25, 10, dt)
-      segment(elbow, s, 9, joint.angle, 0.4 + joint.swing).add(shoulder)
-      segment(hand, s, 7, joint.bend, 0.24 + joint.trail).add(elbow)
+      segment(elbow, s, 9, joint.angle, 0.4 + reachForward + joint.swing).add(shoulder)
+      segment(hand, s, 7, joint.bend, 0.24 + reachForward + joint.trail).add(elbow)
       arm(shoulder, elbow, hand)
     }
     return true

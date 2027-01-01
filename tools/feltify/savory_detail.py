@@ -30,6 +30,9 @@ if __name__=='__main__' and '--one' in sys.argv:
     original=felting.rebuild
     def finish(o,seed,voxel):
         pigment=original(o,seed,voxel)
+        if slug=="corn-on-the-cob":
+            from corn import dress
+            return dress(o,pigment)
         if slug=='purple-eggplant':
             # Dye the pale eggplant with violet wool. Preserve the green calyx.
             t=np.clip((pigment[:,2]-.075)*6.8,0,1)[:,None]

@@ -7,7 +7,7 @@ assert.equal(credits.length, species.length)
 for (const [name, slug] of species) {
   const row = credits.find((r) => r.slug === slug)
   assert.equal(row?.name, name)
-  assert.ok(row.artist && row.title && ['CC0', 'CC BY 4.0'].includes(row.license))
+  assert.ok(row.artist && row.title && (row.license === 'Original' ? row.artist === 'Felt Friends' : ['CC0', 'CC BY 4.0'].includes(row.license)))
   assert.equal(new URL(row.url).protocol, 'https:')
   assert.ok(doc.includes(row.url) && doc.includes(row.artist), name)
 }

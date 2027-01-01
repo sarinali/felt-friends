@@ -1,3 +1,4 @@
+import {alignBody} from "../viewer/upright.ts"
 import {species as catalog} from '../viewer/catalog.ts'
 import assert from "node:assert/strict"
 import * as T from 'three'
@@ -11,6 +12,7 @@ for(const [id,[name,file,,scale,placement]] of catalog.entries()){
  const g=new T.BufferGeometry()
  g.setAttribute('position',new T.BufferAttribute(new Float32Array(data.buffer,data.byteOffset+16,n*3),3))
  g.setIndex(new T.BufferAttribute(new Uint32Array(data.buffer,data.byteOffset+16+n*24,f*3),1))
+ alignBody(file,g,new Int16Array())
  g.computeBoundingBox()
  const mesh=new T.Mesh(g,new T.MeshBasicMaterial())
  const animate=face(mesh,id,placement)

@@ -18,7 +18,7 @@ export const species: Species[] = [
   ['Banana', 'banana', '#ffe599', 1.18],
   ['Dragon fruit', 'dragon', '#f779ab', 1.08],
   ['Mango', 'ripe-mango', '#f69342', 0.98],
-  ['Orange', 'orange2', '#ff851c', 0.88],
+  ['Orange slice', 'orange-slice', '#ff921c', 0.9, [0.00078, -0.007, 0], [44, -8, 10]],
   ['Strawberry', 'berry3', '#ff4958', 0.54],
   ['Avocado', 'avocado-scan', '#83ac51', 1],
   ['Peach', 'ripe-peach', '#ff9a88', 0.82],

@@ -1,3 +1,4 @@
+import {alignBody} from "../viewer/upright.ts"
 import {species as catalog} from '../viewer/catalog.ts'
 import {insetJoint} from "../viewer/joints.ts"
 import assert from "node:assert/strict"
@@ -11,11 +12,12 @@ for(const [id,[name,file,,scale,,placement]] of catalog.entries()){
  const g=new T.BufferGeometry()
  g.setAttribute('position',new T.BufferAttribute(new Float32Array(data.buffer,data.byteOffset+16,n*3),3))
  g.setIndex(new T.BufferAttribute(new Uint32Array(data.buffer,data.byteOffset+16+n*24,f*3),1))
+ alignBody(file,g,new Int16Array())
  g.computeBoundingBox()
  const mesh=new T.Mesh(g,new T.MeshBasicMaterial({side:T.DoubleSide}))
  mesh.scale.setScalar(+scale)
  for(const j of joints(mesh,id,placement)){
-  if(name==="Zucchini")assert.equal(j.x,-1.7+j.sign*3.2)
+  if(name==="Zucchini")assert.equal(j.x,j.sign*3.2)
   if(name==="Lettuce"||name==="Zucchini"){
    assert.equal(j.hip.x,j.x)
    assert.equal(j.hip.z,-1)

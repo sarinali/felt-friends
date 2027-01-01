@@ -41,7 +41,7 @@ Each character has a separate Blender file. Some web meshes have revised shapes.
 | Mushroom | [Blender](../sources/mushroom.blend) | [mushroom](../sources/mushroom.bin) |
 | Nectarine | [Blender](../sources/nectarine.blend) | [nectarine](../sources/nectarine.bin) |
 | Onion | [Blender](../sources/wool1.blend) | [wool1](../sources/wool1.bin) |
-| Orange | [Blender](../sources/orange2.blend) | [orange2](../sources/orange2.bin) |
+| Orange slice | [Blender](../sources/orange-slice.blend) | [orange-slice](../sources/orange-slice.bin) |
 | Papaya | [Blender](../sources/papaya-half.blend) | [papaya-half](../sources/papaya-half.bin) |
 | Passion fruit | [Blender](../sources/passion-fruit.blend) | [passion-fruit](../sources/passion-fruit.bin) |
 | Peach | [Blender](../sources/ripe-peach.blend) | [ripe-peach](../sources/ripe-peach.bin) |

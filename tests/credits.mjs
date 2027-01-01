@@ -1,3 +1,4 @@
+import credits from "../viewer/produce-credits.json" with { type: "json" }
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
 import { species } from '../viewer/catalog.ts'
@@ -23,7 +24,7 @@ try {
   assert.equal(await p.locator('#credit div').count(), 2)
   await p.click('#credits-open')
   assert.equal(await p.locator('#credits-list li').count(), species.length)
-  assert.equal(await p.locator('#credits-list a').count(), species.length * 2)
+  assert.equal(await p.locator('#credits-list a').count(), species.length + credits.filter(r => r.license !== "Original").length)
   await p.fill('#credits-search', 'Kaukonen')
   assert.match(await p.innerText('#credits-list'), /Pineapple/)
   await p.fill('#credits-search', 'Fig')

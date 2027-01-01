@@ -1,3 +1,4 @@
+import { alignBody } from './upright.ts'
 import * as T from 'three'
 
 // Each strand is sampled from the Blender groom, with its own original scan dye.
@@ -6,6 +7,7 @@ export function unpack(
   key: T.DirectionalLight,
   rim: T.DirectionalLight,
   fill: T.HemisphereLight,
+  file = '',
 ) {
   if (buffer.byteLength < 16) throw Error('Truncated felt header')
   const [magic, n, f, count] = new Uint32Array(buffer, 0, 4)
@@ -31,9 +33,10 @@ export function unpack(
     if (indices[i] >= n) throw Error('Felt vertex index out of range')
   }
   geometry.setIndex(new T.BufferAttribute(n <= 65535 ? new Uint16Array(indices) : indices, 1))
+  const data = new Int16Array(buffer, 16 + n * 24 + f * 12)
+  alignBody(file, geometry, data)
   geometry.computeVertexNormals()
   geometry.computeBoundingBox()
-  const data = new Int16Array(buffer, 16 + n * 24 + f * 12)
   const felt = new T.MeshPhysicalMaterial({
     vertexColors: true,
     roughness: 0.99,

@@ -24,32 +24,6 @@ def join(a,b):
  return np.vstack([p,q]),np.vstack([c,d]),np.vstack([f,g+len(p)])
 def dye(value,color):
  return value[:,None]*np.array(color)
-def citrus(t,a):
- r=sin(t)**.62
- x,y=47*r*cos(a),46*r*sin(a)
- z=np.sign(cos(t))*abs(cos(t))**.27*(13 if guava else 10)
- grain=rng.normal(0,1,len(r))
- if guava:
-  x*=.87-.09*y/46
-  c=dye(.9+.12*sin(14*r)+.06*grain,[.91,.125,.105])
-  for k in range(33):
-   angle=k*2.4
-   u=x*cos(angle)+y*sin(angle)-rng.uniform(8,25)
-   v=y*cos(angle)-x*sin(angle)
-   seed=(u/1.65)**2+(v/.88)**2<1
-   c[seed]=[.91,.59,.28];z[seed]+=.4
-  c[r>.77]=[.98,.54,.28]
-  c[r>.87]=[.8,.75,.31]
-  c[r>.93]=[.23,.43,.025]
- else:
-  seam=np.abs(sin(5*a+.07*sin(a*3)+.12*r))*r
-  c=dye(.86+.13*sin(a*10)+.11*grain+.055*sin(122*a+5*r),[.94,.075,.046])
-  pith=(seam<.061)|(r<.086)|(r>.846)
-  c[pith]=[.99,.68,.39]
-  z-=np.sign(z)*.86*exp(-(seam/.08)**2)
-  c[r>.93]=[.96,.28,.018]
- z+=.13*grain
- return x,y,z,c
 def pomelo(t,a):
  h=cos(t);r=46*sin(t)*(1-.105*h)*(1+.008*sin(9*a))
  y=42*h+3*exp(-((h-.94)/.14)**2)-3*exp(-((h-1)/.014)**2)
@@ -92,10 +66,6 @@ def fig_half(t,a):
 
 def build(name):
  if name=='fig':return surface(fig_half,384,240)
- global guava
- if name in ('grapefruit-slice','guava'):
-  guava=name=='guava'
-  return surface(citrus,384,220)
  if name=='pomelo':return surface(pomelo)
  p,c,f=read(name)
  x,y,z=p.T
@@ -120,7 +90,7 @@ def build(name):
   c=c*[.5,1.12,.59]+dye((.5+.5*cos(8*a+.04*x))**3,[.21,.28,.025])
   y+=3*(x/48)**2
  return p,c,f
-for name in sys.argv[1:] or 'fig grapefruit-slice guava pomelo nectarine lettuce lychee fresno-chili zucchini cucumber'.split():
+for name in sys.argv[1:] or 'fig pomelo nectarine lettuce lychee fresno-chili zucchini cucumber'.split():
  rng=np.random.default_rng(345)
  p,c,f=build(name)
  p=p*.001;c=c.clip(0,1)
@@ -128,7 +98,7 @@ for name in sys.argv[1:] or 'fig grapefruit-slice guava pomelo nectarine lettuce
  mesh.from_pydata((p[:,[0,2,1]]*[1,-1,1]).tolist(),[],f.tolist())
  mesh.update()
  obj=bpy.data.objects.new(name,mesh)
- obj['wool_scale']=.52 if name=='fig' else .67 if name in ('grapefruit-slice','guava') else .91
+ obj['wool_scale']=.52 if name=='fig' else .91
  strands=grow(obj,c,1,.86)
  path=root/(name+'.bin')
  with path.with_suffix('.tmp').open('wb') as out:

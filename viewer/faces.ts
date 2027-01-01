@@ -11,8 +11,8 @@ export function face(mesh: T.Mesh, i: number, placement?: FacePlacement) {
   const [unit, y0, x0] =
     placement ??
     [
-      [0.001, 0.004, 0.006],
-      [0.00084, -0.006, -0.005],
+      [0.001, 0.004, 0],
+      [0.00084, -0.006, 0],
       [0.00092, 0.002, 0],
       [0.0007, -0.011, 0],
       [0.00086, -0.011, 0],
@@ -33,11 +33,11 @@ export function face(mesh: T.Mesh, i: number, placement?: FacePlacement) {
     const origin = new V(x0 + x * unit, y0 + y * unit, 0.1)
     const p = new T.Raycaster(origin, new V(0, 0, -1)).intersectObject(mesh, false)[0]?.point
     if (!p) return null
-    // Keep both eyes at the same depth over the uneven peel and grape clusters.
-    if (i === 6 || i === 10) {
-      const r = i === 6 ? 0.047 : 0.02
+    // Keep both eyes at the same depth over the uneven grape clusters.
+    if (i === 10) {
+      const r = 0.02
       p.z = r - (p.x * p.x + (p.y - y0) ** 2) / (2 * r)
-      if (i === 10) p.z += 0.001
+      p.z += 0.001
     }
     p.z += h * unit + (i === 4 ? 0.0012 : i >= 13 && i <= 16 ? 0.00065 : i >= 17 ? 0.00035 : 0)
     return p
