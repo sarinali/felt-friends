@@ -1,4 +1,4 @@
-import fs from 'node:fs';import * as T from 'three';import {unpack} from '../viewer/wool.js'
+import fs from 'node:fs';import * as T from 'three';import {unpack} from '../viewer/wool.ts'
 const {geometry}=unpack(fs.readFileSync('sources/dragon.bin').buffer,new T.DirectionalLight(),new T.DirectionalLight(),new T.HemisphereLight())
 const m=new T.Mesh(geometry),arr=[]
 for(let angle=0;angle<360;angle+=10){

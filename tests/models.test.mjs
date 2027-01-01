@@ -1,22 +1,16 @@
+import {species as catalog} from '../viewer/catalog.ts'
 import assert from 'node:assert/strict'
 import {readFileSync, statSync, writeFileSync} from 'node:fs'
-import {savory} from '../viewer/savory.js'
-import {harvest} from '../viewer/harvest.js'
-import {market} from '../viewer/market.js'
 
 const root = new URL('../', import.meta.url)
-const studio = readFileSync(new URL('viewer/studio.js', root), 'utf8')
-const initial = studio.split('const species=[')[1].split('...savory')[0]
-const entries = [...initial.matchAll(/\['([^']+)','([^']+)'/g)].map(match => match.slice(1))
-assert.ok(entries.length > 0)
-const catalog = [...entries, ...savory, ...harvest, ...market]
+assert.ok(catalog.length > 0)
 const lines = [
   '# Character models', '',
-  'Apple and Onion share the studio file. Some web meshes have revised shapes. See the [credits](../CREDITS.md) for details.', '',
+  'Each character has a separate Blender file. Some web meshes have revised shapes. See the [credits](../CREDITS.md) for details.', '',
   '| Character | Blender | Web mesh |', '| --- | --- | --- |'
 ]
-for (const [name, slug] of catalog.sort(([a], [b]) => a.localeCompare(b, 'en'))) {
-  const blend = ['wool0', 'wool1'].includes(slug) ? 'Felt Studio.blend' : 'sources/' + slug + '.blend'
+for (const [name, slug] of catalog.toSorted(([a], [b]) => a.localeCompare(b, 'en'))) {
+  const blend = 'sources/' + slug + '.blend'
   const mesh = 'sources/' + slug + '.bin'
   for (const path of [blend, mesh]) assert.ok(statSync(new URL(path, root)).size > 0, path)
   lines.push('| ' + name + ' | [Blender](../' + encodeURI(blend) + ') | [' + slug + '](../' + mesh + ') |')

@@ -1,128 +1,640 @@
 [
-  [
-    "Sweet potato",
-    "https://polyhaven.com/a/sweet_potato",
-    "Jan Martens",
-    "CC0"
-  ],
-  [
-    "Lime",
-    "https://polyhaven.com/a/food_lime_01",
-    "Oliver Harries",
-    "CC0"
-  ],
-  [
-    "Lychee",
-    "https://polyhaven.com/a/food_lychee_01",
-    "Oliver Harries",
-    "CC0"
-  ],
-  [
-    "Savoy cabbage",
-    "https://sketchfab.com/3d-models/4cc04b1efc7844a2b14a87b3b4add58c",
-    "marcovolino",
-    "CC BY 4.0"
-  ],
-  [
-    "Cauliflower",
-    "https://sketchfab.com/3d-models/d2ba8154fb1a4303928d657beeb2b8f2",
-    "ruda5",
-    "CC BY 4.0"
-  ],
-  [
-    "Fresno chili",
-    "https://sketchfab.com/3d-models/a19916a62ebb40d08d2f2c7cb279de1b",
-    "Arkify 3D (Arkify)",
-    "CC BY 4.0"
-  ],
-  [
-    "Beetroot",
-    "https://sketchfab.com/3d-models/2c298c6d21304ef1b11f74978b41ff5e",
-    "Sander Mettes (Duplicate 3D)",
-    "CC BY 4.0"
-  ],
-  [
-    "Lettuce",
-    "https://sketchfab.com/3d-models/8f90f3b75fe14938aeb99324e01b3fef",
-    "Reconlabs",
-    "CC BY 4.0"
-  ],
-  [
-    "Mushroom",
-    "https://sketchfab.com/3d-models/299a471769584830b5bb14cf879a16fb",
-    "Meshfinder",
-    "CC BY 4.0"
-  ],
-  [
-    "Grapefruit slice",
-    "https://sketchfab.com/3d-models/3019fe19701b44f18f6c49603b4b89f9",
-    "Arkify 3D (Arkify)",
-    "CC BY 4.0"
-  ],
-  [
-    "Guava",
-    "https://sketchfab.com/3d-models/b36256a5d99941008bb1a95be62bf741",
-    "mjk (mjkzz)",
-    "CC BY 4.0"
-  ],
-  [
-    "Nectarine",
-    "https://sketchfab.com/3d-models/e7bd52ef34b64c07920061c70fd0dd6c",
-    "Moshe Caine",
-    "CC BY 4.0"
-  ],
-  [
-    "Pomelo",
-    "https://sketchfab.com/3d-models/02063b21b136423ebd03471ed875b23d",
-    "Mantas Talmantas",
-    "CC BY 4.0"
-  ],
-  [
-    "Fig",
-    "https://sketchfab.com/3d-models/888de04c27a2480ea720f2a914e7052c",
-    "businessyuen",
-    "CC BY 4.0"
-  ],
-  [
-    "Zucchini",
-    "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/food_produce_zucchini_a01",
-    "NVIDIA",
-    "CC BY 4.0"
-  ],
-  [
-    "Cucumber",
-    "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/food_produce_cucumber_a01",
-    "NVIDIA",
-    "CC BY 4.0"
-  ],
-  [
-    "Pumpkin",
-    "https://mint.gg/free-3d-models/large-orange-pumpkin",
-    "Mint",
-    "CC0"
-  ],
-  [
-    "Artichoke",
-    "https://mint.gg/free-3d-models/globe-artichoke",
-    "Mint",
-    "CC0"
-  ],
-  [
-    "Butternut squash",
-    "https://mint.gg/free-3d-models/butternut-squash",
-    "Mint",
-    "CC0"
-  ],
-  [
-    "Turnip",
-    "https://mint.gg/free-3d-models/white-turnip",
-    "Mint",
-    "CC0"
-  ],
-  [
-    "Passion fruit",
-    "https://mint.gg/free-3d-models/passion-fruit",
-    "Mint",
-    "CC0"
-  ]
+  {
+    "name": "Apple",
+    "slug": "wool0",
+    "title": "Food Apple 01",
+    "artist": "Oliver Harries",
+    "url": "https://polyhaven.com/a/food_apple_01",
+    "site": "Poly Haven",
+    "license": "CC0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Onion",
+    "slug": "wool1",
+    "title": "Yellow Onion",
+    "artist": "Kuutti Siitonen",
+    "url": "https://polyhaven.com/a/yellow_onion",
+    "site": "Poly Haven",
+    "license": "CC0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Lemon",
+    "slug": "lemon",
+    "title": "Lemon",
+    "artist": "Mint",
+    "url": "https://mint.gg/free-3d-models/lemon",
+    "site": "Mint",
+    "license": "CC0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Banana",
+    "slug": "banana",
+    "title": "Ripe Yellow Banana",
+    "artist": "Mint",
+    "url": "https://mint.gg/free-3d-models/ripe-yellow-banana",
+    "site": "Mint",
+    "license": "CC0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Dragon fruit",
+    "slug": "dragon",
+    "title": "Pink Dragon Fruit",
+    "artist": "Mint",
+    "url": "https://mint.gg/free-3d-models/pink-dragon-fruit",
+    "site": "Mint",
+    "license": "CC0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Mango",
+    "slug": "ripe-mango",
+    "title": "Ripe Mango",
+    "artist": "Mint",
+    "url": "https://mint.gg/free-3d-models/ripe-mango",
+    "site": "Mint",
+    "license": "CC0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Orange",
+    "slug": "orange2",
+    "title": "Orange Scanning by CR-Scan Lizard",
+    "artist": "CR-Scan Lizard",
+    "url": "https://sketchfab.com/3d-models/orange-scanning-by-cr-scan-lizard-ac206c0833694797bdb0f4d5e930cb50",
+    "site": "Sketchfab",
+    "license": "CC BY 4.0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Strawberry",
+    "slug": "berry3",
+    "title": "Strawberry",
+    "artist": "gelmi.com.br",
+    "url": "https://sketchfab.com/3d-models/strawberry-dd6a424807614544835c8cc4529d6f0d",
+    "site": "Sketchfab",
+    "license": "CC BY 4.0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Avocado",
+    "slug": "avocado-scan",
+    "title": "Food Avocado 01",
+    "artist": "Oliver Harries",
+    "url": "https://polyhaven.com/a/food_avocado_01",
+    "site": "Poly Haven",
+    "license": "CC0",
+    "earlier": false,
+    "note": "Cut the avocado and modeled the flesh and pit."
+  },
+  {
+    "name": "Peach",
+    "slug": "ripe-peach",
+    "title": "Ripe Peach",
+    "artist": "Mint",
+    "url": "https://mint.gg/free-3d-models/ripe-peach",
+    "site": "Mint",
+    "license": "CC0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Grapes",
+    "slug": "grapes1",
+    "title": "Grappolo d'uva",
+    "artist": "stefytita",
+    "url": "https://sketchfab.com/3d-models/grappolo-duva-73d29b4876954fd5a4a9c4a7a1523ace",
+    "site": "Sketchfab",
+    "license": "CC BY 4.0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Pineapple",
+    "slug": "pineapple1",
+    "title": "Pineapple",
+    "artist": "Lassi Kaukonen",
+    "url": "https://sketchfab.com/3d-models/pineapple-3debe241ac7e401aa36ae944daa1708e",
+    "site": "Sketchfab",
+    "license": "CC BY 4.0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Coconut",
+    "slug": "coconut0",
+    "title": "Coconut Scan",
+    "artist": "vslite",
+    "url": "https://sketchfab.com/3d-models/coconut-scan-391f78a904c64c36b3ff78cc4b0cd018",
+    "site": "Sketchfab",
+    "license": "CC BY 4.0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Watermelon",
+    "slug": "watermelon-slice",
+    "title": "Watermelon Slice",
+    "artist": "Mint",
+    "url": "https://mint.gg/free-3d-models/watermelon-slice",
+    "site": "Mint",
+    "license": "CC0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Cantaloupe",
+    "slug": "cantaloupe-half",
+    "title": "Cantaloupe Half",
+    "artist": "Mint",
+    "url": "https://mint.gg/free-3d-models/cantaloupe-half",
+    "site": "Mint",
+    "license": "CC0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Honeydew",
+    "slug": "honeydew-melon",
+    "title": "Honeydew Melon",
+    "artist": "Mint",
+    "url": "https://mint.gg/free-3d-models/honeydew-melon",
+    "site": "Mint",
+    "license": "CC0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Papaya",
+    "slug": "papaya-half",
+    "title": "Papaya Half",
+    "artist": "Mint",
+    "url": "https://mint.gg/free-3d-models/papaya-half",
+    "site": "Mint",
+    "license": "CC0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Radish",
+    "slug": "red-radish",
+    "title": "Red Radish",
+    "artist": "Mint",
+    "url": "https://mint.gg/free-3d-models/red-radish",
+    "site": "Mint",
+    "license": "CC0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Broccoli",
+    "slug": "green-broccoli-head",
+    "title": "Broccoli (3d Scan)",
+    "artist": "E.Uralsky",
+    "url": "https://sketchfab.com/3d-models/broccoli-3d-scan-0acdfc046a5149cc890c992da89b48c0",
+    "site": "Sketchfab",
+    "license": "CC BY 4.0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Eggplant",
+    "slug": "purple-eggplant",
+    "title": "food_produce_eggplant_d01",
+    "artist": "NVIDIA",
+    "url": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/food_produce_eggplant_d01",
+    "site": "SimReady",
+    "license": "CC BY 4.0",
+    "earlier": false,
+    "note": "Dyed the skin violet."
+  },
+  {
+    "name": "Carrot",
+    "slug": "fresh-orange-carrot",
+    "title": "Fresh Orange Carrot",
+    "artist": "Mint",
+    "url": "https://mint.gg/free-3d-models/fresh-orange-carrot",
+    "site": "Mint",
+    "license": "CC0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Tomato",
+    "slug": "ripe-red-tomato",
+    "title": "Ripe Red Tomato",
+    "artist": "Mint",
+    "url": "https://mint.gg/free-3d-models/ripe-red-tomato",
+    "site": "Mint",
+    "license": "CC0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Bell pepper",
+    "slug": "red-bell-pepper",
+    "title": "Bell pepper photogrammetry",
+    "artist": "Olof Ljunggren",
+    "url": "https://sketchfab.com/3d-models/bell-pepper-photogrammetry-afef7c13d5ef4f6c9d99c46f965ebf14",
+    "site": "Sketchfab",
+    "license": "CC BY 4.0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Garlic",
+    "slug": "white-garlic-bulb",
+    "title": "Garlic",
+    "artist": "Reductio",
+    "url": "https://sketchfab.com/3d-models/garlic-10dc2660dcdb482a88b46d3ca72d50c3",
+    "site": "Sketchfab",
+    "license": "CC BY 4.0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Corn",
+    "slug": "corn-on-the-cob",
+    "title": "Peeled Corn Mesh",
+    "artist": "eora 3D",
+    "url": "https://sketchfab.com/3d-models/peeled-corn-mesh-6ae3b4f8864e4174baacb350231c054f",
+    "site": "Sketchfab",
+    "license": "CC BY 4.0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Pear",
+    "slug": "green-pear",
+    "title": "Green Pear",
+    "artist": "Mint",
+    "url": "https://mint.gg/free-3d-models/green-pear",
+    "site": "Mint",
+    "license": "CC0",
+    "earlier": false,
+    "note": "Added a leaf."
+  },
+  {
+    "name": "Plum",
+    "slug": "purple-plum",
+    "title": "Plum on stand",
+    "artist": "kevinottawa",
+    "url": "https://sketchfab.com/3d-models/plum-on-stand-192b92d47e8d4d6a9b77c88757f52ef8",
+    "site": "Sketchfab",
+    "license": "CC BY 4.0",
+    "earlier": false,
+    "note": "Removed the stand."
+  },
+  {
+    "name": "Mangosteen",
+    "slug": "purple-mangosteen",
+    "title": "Purple Mangosteen",
+    "artist": "Mint",
+    "url": "https://mint.gg/free-3d-models/purple-mangosteen",
+    "site": "Mint",
+    "license": "CC0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Persimmon",
+    "slug": "orange-persimmon",
+    "title": "Orange Persimmon",
+    "artist": "Mint",
+    "url": "https://mint.gg/free-3d-models/orange-persimmon",
+    "site": "Mint",
+    "license": "CC0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Star fruit",
+    "slug": "star-fruit",
+    "title": "Star Fruit",
+    "artist": "Mint",
+    "url": "https://mint.gg/free-3d-models/star-fruit",
+    "site": "Mint",
+    "license": "CC0",
+    "earlier": false,
+    "note": "Modeled the cut surface."
+  },
+  {
+    "name": "Cherry",
+    "slug": "red-cherry-pair",
+    "title": "Red Cherry Pair",
+    "artist": "Mint",
+    "url": "https://mint.gg/free-3d-models/red-cherry-pair",
+    "site": "Mint",
+    "license": "CC0",
+    "earlier": false,
+    "note": "Separated one cherry from the pair."
+  },
+  {
+    "name": "Kiwi",
+    "slug": "fuzzy-kiwi-fruit",
+    "title": "Fuzzy Kiwi Fruit",
+    "artist": "Mint",
+    "url": "https://mint.gg/free-3d-models/fuzzy-kiwi-fruit",
+    "site": "Mint",
+    "license": "CC0",
+    "earlier": false,
+    "note": "Modeled the cut surface."
+  },
+  {
+    "name": "Blackberry",
+    "slug": "ripe-blackberry",
+    "title": "BlackBerries",
+    "artist": "3Dee",
+    "url": "https://sketchfab.com/3d-models/blackberries-1f5a007441124311a99d1f6156cb17f7",
+    "site": "Sketchfab",
+    "license": "CC BY 4.0",
+    "earlier": false,
+    "note": "Isolated one berry."
+  },
+  {
+    "name": "Durian",
+    "slug": "spiky-durian",
+    "title": "Spiky Durian",
+    "artist": "Mint",
+    "url": "https://mint.gg/free-3d-models/spiky-durian",
+    "site": "Mint",
+    "license": "CC0",
+    "earlier": false,
+    "note": "Sculpted the spikes."
+  },
+  {
+    "name": "Raspberry",
+    "slug": "red-raspberry",
+    "title": "Raspberry",
+    "artist": "gelmi.com.br",
+    "url": "https://sketchfab.com/3d-models/raspberry-0033322379a24798a6875a5cb2de54f5",
+    "site": "Sketchfab",
+    "license": "CC BY 4.0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Ginger",
+    "slug": "ginger",
+    "title": "Food Ginger 01",
+    "artist": "Oliver Harries",
+    "url": "https://polyhaven.com/a/food_ginger_01",
+    "site": "Poly Haven",
+    "license": "CC0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Pomegranate",
+    "slug": "pomegranate",
+    "title": "Food Pomegranate 01",
+    "artist": "Oliver Harries",
+    "url": "https://polyhaven.com/a/food_pomegranate_01",
+    "site": "Poly Haven",
+    "license": "CC0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Savoy cabbage",
+    "slug": "savoy-cabbage",
+    "title": "Savoy Cabbage",
+    "artist": "marcovolino",
+    "url": "https://sketchfab.com/3d-models/savoy-cabbage-4cc04b1efc7844a2b14a87b3b4add58c",
+    "site": "Sketchfab",
+    "license": "CC BY 4.0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Grapefruit slice",
+    "slug": "grapefruit-slice",
+    "title": "Grapefruit Slice 3D Scan",
+    "artist": "Arkify 3D (Arkify)",
+    "url": "https://sketchfab.com/3d-models/grapefruit-slice-3d-scan-3019fe19701b44f18f6c49603b4b89f9",
+    "site": "Sketchfab",
+    "license": "CC BY 4.0",
+    "earlier": true,
+    "note": ""
+  },
+  {
+    "name": "Lime",
+    "slug": "lime",
+    "title": "Food Lime 01",
+    "artist": "Oliver Harries",
+    "url": "https://polyhaven.com/a/food_lime_01",
+    "site": "Poly Haven",
+    "license": "CC0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Lychee",
+    "slug": "lychee",
+    "title": "Food Lychee 01",
+    "artist": "Oliver Harries",
+    "url": "https://polyhaven.com/a/food_lychee_01",
+    "site": "Poly Haven",
+    "license": "CC0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Sweet potato",
+    "slug": "sweet-potato",
+    "title": "Sweet Potato",
+    "artist": "Jan Martens",
+    "url": "https://polyhaven.com/a/sweet_potato",
+    "site": "Poly Haven",
+    "license": "CC0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Cauliflower",
+    "slug": "cauliflower",
+    "title": "Cauliflower",
+    "artist": "ruda5",
+    "url": "https://sketchfab.com/3d-models/cauliflower-d2ba8154fb1a4303928d657beeb2b8f2",
+    "site": "Sketchfab",
+    "license": "CC BY 4.0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Fresno chili",
+    "slug": "fresno-chili",
+    "title": "Red Fresno Pepper 3D Scan",
+    "artist": "Arkify 3D (Arkify)",
+    "url": "https://sketchfab.com/3d-models/red-fresno-pepper-3d-scan-a19916a62ebb40d08d2f2c7cb279de1b",
+    "site": "Sketchfab",
+    "license": "CC BY 4.0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Beetroot",
+    "slug": "beetroot",
+    "title": "Hypnotic Beetroot",
+    "artist": "Sander Mettes (Duplicate 3D)",
+    "url": "https://sketchfab.com/3d-models/hypnotic-beetroot-2c298c6d21304ef1b11f74978b41ff5e",
+    "site": "Sketchfab",
+    "license": "CC BY 4.0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Lettuce",
+    "slug": "lettuce",
+    "title": "Vegetable",
+    "artist": "Reconlabs",
+    "url": "https://sketchfab.com/3d-models/vegetable-8f90f3b75fe14938aeb99324e01b3fef",
+    "site": "Sketchfab",
+    "license": "CC BY 4.0",
+    "earlier": false,
+    "note": "Added a leaf for the face."
+  },
+  {
+    "name": "Mushroom",
+    "slug": "mushroom",
+    "title": "Mushroom (Photogrammetry)",
+    "artist": "Meshfinder",
+    "url": "https://sketchfab.com/3d-models/mushroom-photogrammetry-299a471769584830b5bb14cf879a16fb",
+    "site": "Sketchfab",
+    "license": "CC BY 4.0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Guava",
+    "slug": "guava",
+    "title": "Psidium Guajava",
+    "artist": "mjk (mjkzz)",
+    "url": "https://sketchfab.com/3d-models/psidium-guajava-b36256a5d99941008bb1a95be62bf741",
+    "site": "Sketchfab",
+    "license": "CC BY 4.0",
+    "earlier": true,
+    "note": ""
+  },
+  {
+    "name": "Nectarine",
+    "slug": "nectarine",
+    "title": "Nectarine Trnio",
+    "artist": "Moshe Caine",
+    "url": "https://sketchfab.com/3d-models/nectarine-trnio-e7bd52ef34b64c07920061c70fd0dd6c",
+    "site": "Sketchfab",
+    "license": "CC BY 4.0",
+    "earlier": false,
+    "note": "Added a leaf."
+  },
+  {
+    "name": "Pomelo",
+    "slug": "pomelo",
+    "title": "Pomelo - Citrus maxima",
+    "artist": "Mantas Talmantas",
+    "url": "https://sketchfab.com/3d-models/pomelo-citrus-maxima-02063b21b136423ebd03471ed875b23d",
+    "site": "Sketchfab",
+    "license": "CC BY 4.0",
+    "earlier": true,
+    "note": ""
+  },
+  {
+    "name": "Fig",
+    "slug": "fig",
+    "title": "Fig",
+    "artist": "businessyuen",
+    "url": "https://sketchfab.com/3d-models/fig-888de04c27a2480ea720f2a914e7052c",
+    "site": "Sketchfab",
+    "license": "CC BY 4.0",
+    "earlier": true,
+    "note": ""
+  },
+  {
+    "name": "Zucchini",
+    "slug": "zucchini",
+    "title": "food_produce_zucchini_a01",
+    "artist": "NVIDIA",
+    "url": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/food_produce_zucchini_a01",
+    "site": "SimReady",
+    "license": "CC BY 4.0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Cucumber",
+    "slug": "cucumber",
+    "title": "food_produce_cucumber_a01",
+    "artist": "NVIDIA",
+    "url": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/food_produce_cucumber_a01",
+    "site": "SimReady",
+    "license": "CC BY 4.0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Pumpkin",
+    "slug": "large-orange-pumpkin",
+    "title": "Large Orange Pumpkin",
+    "artist": "Mint",
+    "url": "https://mint.gg/free-3d-models/large-orange-pumpkin",
+    "site": "Mint",
+    "license": "CC0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Artichoke",
+    "slug": "globe-artichoke",
+    "title": "Globe Artichoke",
+    "artist": "Mint",
+    "url": "https://mint.gg/free-3d-models/globe-artichoke",
+    "site": "Mint",
+    "license": "CC0",
+    "earlier": false,
+    "note": "Smoothed the leaf behind the face."
+  },
+  {
+    "name": "Butternut squash",
+    "slug": "butternut-squash",
+    "title": "Butternut Squash",
+    "artist": "Mint",
+    "url": "https://mint.gg/free-3d-models/butternut-squash",
+    "site": "Mint",
+    "license": "CC0",
+    "earlier": false,
+    "note": ""
+  },
+  {
+    "name": "Turnip",
+    "slug": "white-turnip",
+    "title": "White Turnip",
+    "artist": "Mint",
+    "url": "https://mint.gg/free-3d-models/white-turnip",
+    "site": "Mint",
+    "license": "CC0",
+    "earlier": false,
+    "note": "Shortened the root."
+  },
+  {
+    "name": "Passion fruit",
+    "slug": "passion-fruit",
+    "title": "Passion Fruit",
+    "artist": "Mint",
+    "url": "https://mint.gg/free-3d-models/passion-fruit",
+    "site": "Mint",
+    "license": "CC0",
+    "earlier": false,
+    "note": "Smoothed the center and darkened the rind."
+  }
 ]

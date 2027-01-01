@@ -1,14 +1,10 @@
-import {insetJoint} from "../viewer/joints.js"
+import {species as catalog} from '../viewer/catalog.ts'
+import {insetJoint} from "../viewer/joints.ts"
 import assert from "node:assert/strict"
 import * as T from 'three'
 import {readFileSync} from 'node:fs'
-import {savory} from '../viewer/savory.js'
-import {harvest} from '../viewer/harvest.js'
-import {market} from '../viewer/market.js'
 globalThis.matchMedia=()=>({matches:false})
-const {joints}=await import('../viewer/walk.js')
-const source=readFileSync(new URL('../viewer/studio.js',import.meta.url),'utf8')
-const catalog=[...source.split('const species=[')[1].split('...savory')[0].matchAll(/\['([^']+)','([^']+)','([^']+)',([.\d]+)/g)].map(m=>m.slice(1)).concat(savory,harvest,market)
+const {joints}=await import('../viewer/walk.ts')
 for(const [id,[name,file,,scale,,placement]] of catalog.entries()){
  const data=readFileSync(new URL('../sources/'+file+'.bin',import.meta.url))
  const n=data.readUInt32LE(4),f=data.readUInt32LE(8)
@@ -19,7 +15,8 @@ for(const [id,[name,file,,scale,,placement]] of catalog.entries()){
  const mesh=new T.Mesh(g,new T.MeshBasicMaterial({side:T.DoubleSide}))
  mesh.scale.setScalar(+scale)
  for(const j of joints(mesh,id,placement)){
-  if(name==="Lettuce"){
+  if(name==="Zucchini")assert.equal(j.x,-1.7+j.sign*3.2)
+  if(name==="Lettuce"||name==="Zucchini"){
    assert.equal(j.hip.x,j.x)
    assert.equal(j.hip.z,-1)
   }

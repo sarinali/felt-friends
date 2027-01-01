@@ -1,10 +1,10 @@
 # Character models
 
-Apple and Onion share the studio file. Some web meshes have revised shapes. See the [credits](../CREDITS.md) for details.
+Each character has a separate Blender file. Some web meshes have revised shapes. See the [credits](../CREDITS.md) for details.
 
 | Character | Blender | Web mesh |
 | --- | --- | --- |
-| Apple | [Blender](../Felt%20Studio.blend) | [wool0](../sources/wool0.bin) |
+| Apple | [Blender](../sources/wool0.blend) | [wool0](../sources/wool0.bin) |
 | Artichoke | [Blender](../sources/globe-artichoke.blend) | [globe-artichoke](../sources/globe-artichoke.bin) |
 | Avocado | [Blender](../sources/avocado-scan.blend) | [avocado-scan](../sources/avocado-scan.bin) |
 | Banana | [Blender](../sources/banana.blend) | [banana](../sources/banana.bin) |
@@ -40,7 +40,7 @@ Apple and Onion share the studio file. Some web meshes have revised shapes. See 
 | Mangosteen | [Blender](../sources/purple-mangosteen.blend) | [purple-mangosteen](../sources/purple-mangosteen.bin) |
 | Mushroom | [Blender](../sources/mushroom.blend) | [mushroom](../sources/mushroom.bin) |
 | Nectarine | [Blender](../sources/nectarine.blend) | [nectarine](../sources/nectarine.bin) |
-| Onion | [Blender](../Felt%20Studio.blend) | [wool1](../sources/wool1.bin) |
+| Onion | [Blender](../sources/wool1.blend) | [wool1](../sources/wool1.bin) |
 | Orange | [Blender](../sources/orange2.blend) | [orange2](../sources/orange2.bin) |
 | Papaya | [Blender](../sources/papaya-half.blend) | [papaya-half](../sources/papaya-half.bin) |
 | Passion fruit | [Blender](../sources/passion-fruit.blend) | [passion-fruit](../sources/passion-fruit.bin) |

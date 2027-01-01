@@ -92,6 +92,25 @@ nav:not([hidden]){max-height:min(65dvh,calc(100dvh - 155px))}
  body:has(#meter:not(:empty)) #credit{top:110px}
  #guide-list{max-width:calc(100vw - 65px)}
 }
+#credits-open{position:fixed;right:14px;top:12px;height:36px;padding:0 13px;background:#231c18ed;color:#fff4e4;border:1px solid #fff4df36;font:bold 14px var(--font);box-shadow:0 3px 12px #0003}
+#credit{top:58px;max-width:min(80vw,380px)!important}
+#credits-dialog{box-sizing:border-box;width:min(610px,94vw);padding:0;background:#281f1b;color:#fff4e4;border:1px solid #fff4df36;border-radius:18px;box-shadow:0 14px 60px #0006;font:15px/1.45 system-ui,sans-serif}
+#credits-dialog[open]{display:flex;flex-direction:column;max-height:86dvh}
+#credits-dialog::backdrop{background:#100904a6;backdrop-filter:blur(5px)}
+#credits-dialog header{padding:18px 20px 12px}
+#credits-dialog h2{font: bold 21px var(--font);margin:0}
+#credits-dialog p{font-size:13px;color:#e7d7c5;margin:8px 0 12px}
+#credits-dialog button{float:right;padding:4px 9px;font-size:14px}
+#credits-dialog button:hover,#credits-open:hover{background:#503c31}
+#credits-search{width:100%;padding:10px 12px;border:1px solid #fff4df50;background:#ffffff0c;border-radius:9px;font:inherit;color:inherit}
+#credits-search::placeholder{color:#d2baa8}
+#credits-dialog a,#credit a{color:#ffd096;text-underline-offset:3px}
+#credits-list{overflow:auto;overscroll-behavior:contain;padding:0 20px 14px;margin:0;list-style:none}
+#credits-list li{border-top:1px solid #fff2dd26;padding:12px 0;overflow-wrap:anywhere;font-size:14px}
+#credits-list strong{display:block;font: bold 16px var(--font);margin-bottom:5px}
+#credits-list small{display:block;color:#ddc9b8;margin-top:4px;font-size:13px}
+#credits-count{display:block;font-size:12px;color:#ddc9b8;margin-top:9px}
+@media(max-height:520px){#credits-dialog header{padding:8px 14px}#credits-dialog p{display:none}}
 </style>
 </head>
 <body>
@@ -125,54 +144,19 @@ nav:not([hidden]){max-height:min(65dvh,calc(100dvh - 155px))}
  <nav id="fruit-list" aria-label="Choose produce" hidden></nav>
 </div>
 <div id="loading" hidden></div>
-<script>
-{
- const guide=document.getElementById('guide-list')
- const helpButton=document.getElementById('guide-toggle')
- function showGuide(open){
-  guide.hidden=!open
-  helpButton.setAttribute('aria-expanded',String(open))
- }
- const roomy=matchMedia('(min-width:1180px) and (min-height:640px)')
- showGuide(roomy.matches)
- roomy.addEventListener('change',()=>showGuide(roomy.matches))
- helpButton.onclick=()=>{expand(false);showGuide(guide.hidden)}
- const picker=document.getElementById('picker')
- const toggle=document.getElementById('picker-toggle')
- const list=document.getElementById('fruit-list')
- const count=document.getElementById('count')
- const swatches=document.getElementById('swatches')
- function expand(open){
-  if(open)showGuide(false)
-  list.hidden=!open
-  update()
-  toggle.setAttribute('aria-expanded',String(open))
- }
- toggle.addEventListener('click',()=>expand(list.hidden))
- document.addEventListener('pointerdown',e=>{
-  if(!list.hidden&&!picker.contains(e.target)&&!e.target.closest('#notice, #credit'))expand(false)
- })
- document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&!guide.hidden&&!e.target.matches('input'))showGuide(false)
-  if(e.key==='Escape'&&!list.hidden){expand(false);toggle.focus()}
- })
- document.addEventListener('focusin',e=>{
-  if(!picker.contains(e.target)&&!e.target.closest('#notice, #credit'))expand(false)
- })
- function update(){
-  const selected=Array.from(list.querySelectorAll('[aria-pressed=true]'))
-  picker.dispatchEvent(new CustomEvent("selection",{detail:list.hidden?[]:selected.map(b=>b.textContent)}))
-  count.textContent=selected.length+' / '+list.childElementCount
-  swatches.replaceChildren(...selected.slice(0,3).map(button=>{
-   const dot=document.createElement('i')
-   dot.style.background=button.style.getPropertyValue('--fruit')
-   return dot
-  }))
- }
- new MutationObserver(update).observe(list,{childList:true,subtree:true,attributeFilter:['aria-pressed']})
-}
-</script>
-<script type="module" src="/viewer/studio.js"></script>
+
+<script type="module" src="/viewer/studio.ts"></script>
+<button id="credits-open" aria-haspopup="dialog">Credits</button>
+<dialog id="credits-dialog" aria-labelledby="credits-heading">
+ <header>
+  <button id="credits-close">Close</button>
+  <h2 id="credits-heading">Model credits</h2>
+  <p>Felt Friends adapted the models, adjusted colors and proportions, and added wool, faces, limbs and movement. <a href="https://paprika3d.com/" target="_blank" rel="noopener">paprika3D</a> prepared the Sketchfab and NVIDIA models for the web.</p>
+  <input type="search" id="credits-search" placeholder="Search produce, artist or source" aria-label="Search model credits" autofocus>
+  <span id="credits-count" role="status"></span>
+ </header>
+ <ul id="credits-list" tabindex="0" aria-label="Model sources"></ul>
+</dialog>
 <aside id="credit" hidden style="position:fixed;right:10px;color:white;background:#211b18ed;padding:8px 12px;border-radius:10px;font:12px/1.5 var(--font);max-width:80vw;overflow:auto"></aside>
 </body>
 </html>

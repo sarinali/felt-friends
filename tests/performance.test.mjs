@@ -1,4 +1,4 @@
-import {FrameGuard} from '../viewer/performance.js'
+import {FrameGuard} from '../viewer/performance.ts'
 import assert from 'node:assert/strict'
 const guard=new FrameGuard(()=>{})
 let t=0
