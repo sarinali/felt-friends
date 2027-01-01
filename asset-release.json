@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0-rc.2",
   "characters": [
     {
       "name": "Apple",
@@ -845,8 +845,8 @@
     "sources/red-bell-pepper.blend": "1f0d2fd1a84ab174429cde26a2ecb358db56e5ee0ef14bae686d6c49b054fec1",
     "sources/white-garlic-bulb.bin": "8f7f0009cbc8e8fc862f449dee26161f91753a0f268f78931e8a1cde4c10b9f3",
     "sources/white-garlic-bulb.blend": "c72cb97eeef141178a3519511f58f9b28b28a9789f9ba7c15aecd45f68b880c7",
-    "sources/corn-on-the-cob.bin": "c8d83e6570444096c072756bad9d24d9327a56904c195bee3c88bac34255680e",
-    "sources/corn-on-the-cob.blend": "db411eced109e100b6ebc3a3e2c56f096d2f22a701aa9103d571c54c0bdc3245",
+    "sources/corn-on-the-cob.bin": "836232098c44f2a5afe102939ca4b3a4a22ca42e1a8c03911db20533ab5a61d9",
+    "sources/corn-on-the-cob.blend": "873dc046f02f3c85a70daec67b54ebb29b4832cdad9b1f4badc571f179db70d9",
     "sources/green-pear.bin": "6112491984e78949a31b977510a341d7f05f2df6de181c0264be5d42ff271d86",
     "sources/green-pear.blend": "c90dbca95cc127e732157e1f8a6b2612f95161f904b3e31f8db3b3ac8e675d03",
     "sources/purple-plum.bin": "772df4a8ad32661c98725eddf0ecc13e9facca60a4b78ee6e39626df949f62ae",
@@ -915,7 +915,7 @@
     "sources/passion-fruit.blend": "77269695ec9dc179e1b4be30f6f7cacdce6fda3c88646731e6cb4199238dd9ed"
   },
   "archives": {
-    "felt-friends-1.0.0-rc.1-library.zip": "41308cdc9d076d1efc368189914cfbb55e26c4e99d0d7d771c6caf72090a6c75",
-    "felt-friends-1.0.0-rc.1-models-01.zip": "9c88a5588972c61009b0d054b5b429eb3bac077dc7e17d70724a720859a89a9c"
+    "felt-friends-1.0.0-rc.2-library.zip": "9008d8f3269e1679e8607841f0c062cffc979d69050d23f3baec414b8d37852c",
+    "felt-friends-1.0.0-rc.2-models-01.zip": "f3dbcd62e2ea98b9d872c4d5ca728cae0437505e69045d7a9f9dc0a53512b94f"
   }
 }
