@@ -64,7 +64,11 @@ nav:not([hidden]){max-height:min(65dvh,calc(100dvh - 155px))}
 #pause:hover{background:#49392e}
 #pause[aria-pressed=true] path{d:path("M5 2L15 8L5 14Z")}
 .tag{pointer-events:none;transform:translate(-50%,-100%);font:600 14px var(--font);text-align:center;padding:4px 11px;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-input.tag{pointer-events:auto;width:135px;outline:2px solid #ffd590;z-index:4;font-size:16px}
+.model-editor{pointer-events:auto;z-index:6;padding:8px 8px 5px;max-width:none;width:184px;overflow:visible}
+.model-editor input{box-sizing:border-box;width:100%;font:16px var(--font);color:#392622;text-align:center;background:#fff3e2;padding:4px 6px;border:0;border-radius:5px}
+.model-editor a{display:block;color:#ffdaaa;font:13px var(--font);padding:6px 0 3px;text-underline-offset:3px}
+.model-editor a:hover{color:white}
+.model-editor :focus-visible{outline:2px solid #ffd590;outline-offset:2px}
 #picker{z-index:1}
 #guide{position:fixed;top:12px;left:14px;z-index:2;color:#fff4e4;font-size:14px}
 #guide-toggle,#guide-list{background:#231c18ed;border:1px solid #fff4df36;box-shadow:0 3px 12px #0003;backdrop-filter:blur(12px)}
@@ -91,7 +95,7 @@ input.tag{pointer-events:auto;width:135px;outline:2px solid #ffd590;z-index:4;fo
 </style>
 </head>
 <body>
-<canvas aria-label="Felt friends. Stroke a character to make it blush. Click for a smile. Hover and press Shift+D to turn 45 degrees. Drag to lift, shift-drag to turn, double-click to name, shift-double-click to inspect."></canvas>
+<canvas aria-label="Felt friends. Stroke a character to make it blush. Click for a smile. Hover and press Shift+D to turn 45 degrees. Drag to lift, shift-drag to turn, double-click to name or view the model, shift-double-click to inspect."></canvas>
 <button id="pause" aria-label="Pause movement" title="Pause movement" aria-pressed="false">
  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>
 </button>
@@ -105,7 +109,7 @@ input.tag{pointer-events:auto;width:135px;outline:2px solid #ffd590;z-index:4;fo
   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V4m-6 6 6-6 6 6M4 18v3h16v-3"/></svg><span>Drag up to lift.</span></li>
   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8a8 8 0 1 1-1 7M5 3v5h5"/></svg><span>Shift-drag to rotate freely.</span></li>
   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l6 17 3-7 7-3zM14 14l6 6"/></svg><span>Hover and press <strong>Shift+D</strong> to turn 45°.</span></li>
-  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l5-1L21 7l-4-4L4 16zM14 6l4 4"/></svg><span>Double-click to name.</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l5-1L21 7l-4-4L4 16zM14 6l4 4"/></svg><span>Double-click to name or view the model.</span></li>
   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6M10 7v6M7 10h6"/></svg><span>Shift + double-click to zoom.</span></li>
  </ul>
 </aside>

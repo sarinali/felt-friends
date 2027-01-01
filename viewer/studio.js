@@ -1,3 +1,4 @@
+import {modelLink} from './model-link.js'
 import walnutUrl from './walnut.jpg?inline'
 import {FrameGuard} from './performance.js'
 import {savory} from './savory.js'
@@ -42,32 +43,53 @@ function placeTag(o,tag){
  top.y=box.max.y
  top.project(cam)
  tag.hidden=Math.abs(top.z)>1
- tag.style.left=(1+top.x)*innerWidth/2+'px'
- tag.style.top=Math.max(40,(1-top.y)*innerHeight/2-8)+'px'
+ const editor=tag===editing?.panel
+ const x=(1+top.x)*innerWidth/2
+ tag.style.left=(editor?T.MathUtils.clamp(x,112,innerWidth-112):x)+'px'
+ tag.style.top=Math.max(editor?100:40,(1-top.y)*innerHeight/2-8)+'px'
 }
 function editName(o){
+ editing?.finish()
+ const [title,slug]=species[o.id]
+ const panel=document.createElement('div')
+ panel.className='tag model-editor'
  const input=document.createElement('input')
- input.className='tag'
  input.placeholder='Name'
  input.maxLength=20
- input.setAttribute('aria-label','Name for '+species[o.id][0])
- input.value=o.tag?.textContent||''
+ input.setAttribute('aria-label','Name for '+title)
+ const previous=o.tag?.textContent||''
+ input.value=previous
+ const model=modelLink(slug)
+ const link=document.createElement('a')
+ link.href=model.href
+ link.target='_blank'
+ link.rel='noopener noreferrer'
+ link.textContent=model.label+' ↗'
+ link.title='Open the Blender file for '+title+' on GitHub in a new tab'
+ panel.append(input,link)
  if(o.tag)o.tag.hidden=true
- editing={item:o,input}
- document.body.append(input)
- placeTag(o,input)
+ editing={item:o,panel,finish}
+ document.body.append(panel)
+ placeTag(o,panel)
  input.select()
- input.onkeydown=e=>{
-  if(e.key==='Escape')input.value=o.tag?.textContent||''
-  if(!e.isComposing&&['Enter','Escape'].includes(e.key))input.blur()
- }
- input.onblur=()=>{
-  const name=input.value.trim()
-  input.remove()
+ function finish(cancel=false){
+  if(editing?.panel!==panel)return
+  const name=cancel?previous:input.value.trim()
   editing=null
+  panel.remove()
   setName(o,name)
-  try{localStorage.setItem('felt.name.'+species[o.id][1],name)}catch{}
+  if(!cancel)try{localStorage.setItem('felt.name.'+slug,name)}catch{}
   dirty=true
+ }
+ panel.onkeydown=e=>{
+  if(e.isComposing)return
+  if(e.key==='Escape')finish(true)
+  else if(e.key==='Enter'&&e.target===input)finish()
+ }
+ // Keep the link alive as focus moves off the input, including in Safari.
+ link.onpointerdown=()=>link.focus({preventScroll:true})
+ panel.onfocusout=e=>{
+  if(!panel.contains(e.relatedTarget))finish()
  }
 }
 let focusItem=null,dirty=true
@@ -234,7 +256,7 @@ const guard=new FrameGuard(g=>{
 })
 $('#retest').onclick=()=>guard.check(items.length)
 function release(o){
- if(editing?.item===o)editing.input.blur()
+ if(editing?.item===o)editing.finish()
  o.tag?.remove()
  const geometries=new Set(),materials=new Set()
  for(const root of [o.mesh,o.shadow])root.traverse(node=>{
@@ -500,7 +522,7 @@ function tick(ms){
   if(focusItem&&!drag)camera()
   renderer.render(scene,cam)
   for(const o of items){
-   const tag=editing?.item===o?editing.input:o.tag
+   const tag=editing?.item===o?editing.panel:o.tag
    if(tag)placeTag(o,tag)
   }
   dirty=false
