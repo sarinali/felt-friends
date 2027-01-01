@@ -2,7 +2,7 @@
 
 Pick a fruit or vegetable, watch it walk, and lift it to see its expression.
 
-![Felt Friends collection](previews/collection.png)
+![All 58 Felt Friends fruits and vegetables together in six rows](previews/felt-friends-group.jpg)
 
 ## Open the viewer
 
