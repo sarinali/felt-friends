@@ -1,3 +1,4 @@
+import { enableSounds, playSound } from './sounds.ts'
 import { $ } from './controls.ts'
 import type { Item, Drag, Model } from './types.ts'
 import { species } from './catalog.ts'
@@ -601,6 +602,7 @@ canvas.onpointerdown = (e) => {
     item,
     turn: e.shiftKey,
   }
+  if (item && !drag.turn) enableSounds()
   if (!item || paused) return
   const { body, mesh } = item
   body.setBodyType(R.RigidBodyType.KinematicPositionBased, true)
@@ -671,6 +673,8 @@ canvas.onpointerup = () => {
     return
   }
   if (drag?.item && !drag.turn && drag.travel < 5) {
+    const pitch = 0.96 + ((drag.item.id * 7) % 13) * 0.005
+    void playSound('reaction', 0.65, pitch)
     drag.item.joyUntil = performance.now() + 1350
     drag.item.hurtUntil = 0
     drag = null
@@ -698,6 +702,7 @@ function soften(item: Item, dt: number, ms: number) {
   const vy = body.linvel().y
   if (!held && item.vy < -0.3 && vy > -0.14 && mesh.position.y < 0.061) {
     if (item.dropped) {
+      void playSound('thud', Math.min(0.9, 0.35 - item.vy * 0.28))
       item.hurtUntil = ms + 720
       item.dropped = false
     }
@@ -781,9 +786,14 @@ function tick(ms: number) {
   items.forEach(({ mesh, shadow }, i) => {
     const update = !frozen || !items[i].ready
     if (update) soften(items[i], dt, ms)
+    const lifted = drag?.item === items[i] && !drag.turn && mesh.position.y > drag.startY + 0.003
+    if (lifted && drag && !drag.lifted) {
+      drag.lifted = true
+      void playSound('lift')
+    }
     const expression = items[i].animate?.(
       ms,
-      drag?.item === items[i] && !drag.turn && mesh.position.y > drag.startY + 0.003,
+      lifted,
       ms < items[i].hurtUntil,
       items[i].joyUntil,
       items[i].petUntil,

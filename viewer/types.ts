@@ -48,4 +48,5 @@ export interface Drag {
   offset: T.Vector3
   rubbing?: boolean
   moving?: boolean
+  lifted?: boolean
 }
