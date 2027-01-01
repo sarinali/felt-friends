@@ -193,7 +193,7 @@ function arrange(){
  contacts.clear()
  focusItem=null;zoom=1;drag=null
  const {columns,rows}=layout()
- tilt=[0,.25,.52,.7,.76,.82,.86,.89,.92][rows]
+ tilt=[0,.25,.52,.7,.76,.82,.86,.89,.92,.95][rows]
  items.sort((a,b)=>a.id-b.id)
  // Keep a gap between wide neighbors and center each row on the table.
  for(let start=0;start<items.length;start+=columns){
@@ -294,6 +294,31 @@ function cast(e){
  pointer.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2);caster.setFromCamera(pointer,cam)
  return caster.ray
 }
+// Require travel on the same character. A stationary pointer or a tap
+// does not count. Use the physics shapes for inexpensive hover tests.
+let stroke=null
+function strokeOver(e){
+ if(!world||editing||e.shiftKey||e.buttons)return
+ const ray=cast(e)
+ const probe=new R.Ray(ray.origin,ray.direction)
+ let item,nearest=Infinity
+ for(const o of items){
+  const t=o.collider.castRay(probe,10,true)
+  if(t>=0&&t<nearest){nearest=t;item=o}
+ }
+ const now=performance.now()
+ if(!item){stroke=null;return}
+ if(stroke?.item!==item||now-stroke.time>300){
+  stroke={item,x:e.clientX,y:e.clientY,time:now}
+  return
+ }
+ stroke.time=now
+ if(Math.hypot(e.clientX-stroke.x,e.clientY-stroke.y)<12)return
+ stroke.x=e.clientX;stroke.y=e.clientY
+ item.petUntil=now+720
+ dirty=true
+}
+canvas.onpointerleave=()=>{stroke=null}
 canvas.ondblclick=e=>{
 
  cast(e)
@@ -301,7 +326,7 @@ canvas.ondblclick=e=>{
  if(hit&&!e.shiftKey)return editName(items.find(o=>o.mesh===hit.object))
  focusItem=hit?.object===focusItem?null:hit?.object||null
  zoom=focusItem?.45:1
- tilt=focusItem?.155:[0,.25,.52,.7,.76,.82,.86,.89,.92][layout().rows]
+ tilt=focusItem?.155:[0,.25,.52,.7,.76,.82,.86,.89,.92,.95][layout().rows]
  for(const o of items)o.fibers.geometry.instanceCount=focusItem===o.mesh?o.fullCount:Math.min(o.fullCount,Math.floor(490000/items.length))
  camera()
 }
@@ -312,18 +337,38 @@ canvas.onpointerdown=e=>{
  cast(e)
  const hit=caster.intersectObjects(items.map(o=>o.mesh),false)[0]
  const item=items.find(o=>o.mesh===hit?.object)
- drag={travel:0,x:e.clientX,y:e.clientY,item,turn:e.shiftKey}
+ stroke=null
+ drag={startX:e.clientX,startScreenY:e.clientY,travel:0,x:e.clientX,y:e.clientY,item,turn:e.shiftKey}
  if(!item||paused)return
  const {body,mesh}=item
  body.setBodyType(R.RigidBodyType.KinematicPositionBased,true)
  drag.startY=mesh.position.y;drag.dist=hit.distance;drag.offset=mesh.position.clone().sub(hit.point)
 }
 function move(e){
- if(!drag)return
+ if(!drag)return strokeOver(e)
  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY
  drag.travel+=Math.hypot(dx,dy)
  if(!drag.item){yaw-=dx*.007;tilt=T.MathUtils.clamp(tilt+dy*.006,.07,1.42);camera();return}
  const {body,mesh}=drag.item
+ // A short sideways rub stays on the surface. Moving vertically or
+ // crossing the outline commits to the existing lift and drag gesture.
+ if(!drag.turn&&!drag.moving&&e.type==='pointermove'){
+  const across=Math.abs(e.clientX-drag.startX),up=Math.abs(e.clientY-drag.startScreenY)
+  if(drag.travel<5)return
+  if(up<18&&across>=up||paused||drag.rubbing&&up<24){
+   cast(e)
+   if(caster.intersectObject(mesh,false).length){
+    if(drag.travel>=10){
+     drag.rubbing=true
+     drag.item.petUntil=performance.now()+720
+     dirty=true
+    }
+    return
+   }
+  }
+  drag.moving=true
+  drag.item.petUntil=0
+ }
  if(paused)return
  if(drag.turn){
  mesh.rotateOnWorldAxis(new V(0,1,0),dx*.014)
@@ -342,6 +387,7 @@ canvas.onwheel=e=>{
  else{zoom=T.MathUtils.clamp(zoom*Math.exp(e.deltaY*.0012),.31,maxZoom);camera()}
 }
 canvas.onpointerup=()=>{
+ if(drag?.rubbing&&!drag.moving){drag=null;return}
  if(drag?.item&&!drag.turn&&drag.travel<5){
   drag.item.joyUntil=performance.now()+1350
   drag.item.hurtUntil=0
@@ -424,7 +470,7 @@ function tick(ms){
  items.forEach(({mesh,shadow},i)=>{
  const update=!frozen||!items[i].ready
  if(update)soften(items[i],dt,ms)
- const expression=items[i].animate?.(ms,drag?.item===items[i] && !drag.turn && mesh.position.y>drag.startY+.003,ms<items[i].hurtUntil,items[i].joyUntil)
+ const expression=items[i].animate?.(ms,drag?.item===items[i] && !drag.turn && mesh.position.y>drag.startY+.003,ms<items[i].hurtUntil,items[i].joyUntil,items[i].petUntil)
  const motion=update&&items[i].walk?.(items[i],items,frozen?0:dt,drag,focusItem)
  items[i].ready=true
  if(expression||motion||Math.abs(items[i].compression)>.0001)moving=true

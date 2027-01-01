@@ -70,16 +70,28 @@ export function face(mesh,i,placement){
    break
   }
  }
+ let blush
  if(marks.length){
   const pink=new T.MeshStandardMaterial({color:0xff759c,emissive:0xf84979,emissiveIntensity:.32,roughness:.94})
-  const blush=new T.Mesh(mergeGeometries(marks),pink)
+  pink.transparent=true;pink.depthWrite=false
+  blush=new T.Mesh(mergeGeometries(marks),pink)
+  blush.visible=false
   blush.name='blush'
   group.add(blush)
  }
+ // A rounded inverted U replaces each bead during a stroke.
+ const lidPath=new T.QuadraticBezierCurve3(new V(-3.7,-1,0),new V(0,5,0),new V(3.7,-1,0))
+ const lidShape=mergeGeometries([
+  new T.TubeGeometry(lidPath,16,1.06,8,false),
+  ...[-3.7,3.7].map(x=>new T.SphereGeometry(1.06,8,6).translate(x,-1,0))
+ ])
  const eyes=[-1,1].map(sign=>{
   const track=surfaceTrack(sign*12,0,.45)
   const eye=bead(group,black,new V(),3.85*unit)
   eye.castShadow=true
+  const lid=new T.Mesh(lidShape,stitch)
+  lid.name='happy lid';lid.visible=false
+  group.add(lid)
   const brow=new T.Group()
   group.add(brow)
   line(brow,new V(-2.15*unit,0,0),new V(2.15*unit,0,0))
@@ -88,15 +100,22 @@ export function face(mesh,i,placement){
   const pinch=new T.Group()
   group.add(pinch)
   for(const y of [-1,1])line(pinch,new V(sign*2.6,y*2.6,0).multiplyScalar(unit),new V(-sign*2.3,0,0).multiplyScalar(unit))
-  return (gaze,closed,alarm,hurt)=>{
-   pinch.visible=hurt;eye.visible=!hurt
+  return (gaze,closed,alarm,hurt,pet)=>{
+   pinch.visible=hurt
+   lid.visible=pet>.32
+   eye.visible=!hurt&&!lid.visible
    track(gaze,pinch.position);pinch.position.z+=1.3*unit
    browTrack(gaze,brow.position)
    brow.visible=alarm>.01
    brow.scale.setScalar(alarm)
    eye.scale.x=3.85*unit*(1+.10*alarm)
    track(gaze,eye.position)
-   eye.scale.y=3.85*unit*(1-.92*closed)*(1+.23*alarm)
+   if(lid.visible){
+    lid.position.copy(eye.position)
+    lid.position.z+=1.9*unit
+    lid.scale.set(unit,unit*pet,unit)
+   }
+   eye.scale.y=3.85*unit*(1-.92*Math.max(closed,Math.min(1,pet/.32)))*(1+.23*alarm)
    eye.scale.z=unit*(.87-.56*closed)*3.85
   }
  })
@@ -161,7 +180,8 @@ export function face(mesh,i,placement){
  let blink=performance.now()+3200+Math.random()*5200, grin=performance.now()+4000+Math.random()*8700
  let duration=1900
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- return (now,held=false,hurt=false,joyUntil=0)=>{
+ let pet=0
+ return (now,held=false,hurt=false,joyUntil=0,petUntil=0)=>{
   const left=joyUntil-now
   const joy=held||hurt?0:T.MathUtils.smootherstep(left,0,170)*T.MathUtils.smootherstep(1350-left,0,145)
   happy.visible=joy>0
@@ -170,6 +190,12 @@ export function face(mesh,i,placement){
   if(hurt)alarm=0
   const elapsed=Math.min(60,now-last)
   last=now
+  const stroked=now<petUntil&&!held&&!hurt
+  pet=held||hurt?0:reduced.matches?Number(stroked):T.MathUtils.clamp(pet+elapsed*(stroked?1/125:-1/270),0,1)
+  if(blush){
+   blush.visible=pet>0
+   blush.material.opacity=pet
+  }
   alarm=T.MathUtils.clamp(alarm+elapsed*(held?1/160:-1/390),0,1)
   const worry=reduced.matches?Number(held):T.MathUtils.smootherstep(alarm,0,1)
   smileGroup.scale.setScalar(1-worry)
@@ -181,17 +207,17 @@ export function face(mesh,i,placement){
   const b=(now-blink)/210,s=(now-grin)/duration
   if(b>1)blink=now+(Math.random()<.12?125:4300+Math.random()*6400)
   if(s>1){grin=now+7300+Math.random()*9900;duration=1600+Math.random()*1900}
-  const moving=held||hurt||left>0||alarm>0||(!reduced.matches&&(b>=0||s>=0||now>=next||now<=start+travel))
+  const moving=pet>0||stroked||held||hurt||left>0||alarm>0||(!reduced.matches&&(b>=0||s>=0||now>=next||now<=start+travel))
   const closed=reduced.matches?0:Math.sin(Math.PI*T.MathUtils.clamp(b,0,1))**2
   if(reduced.matches)gaze.set(0,0)
   else glance(now)
-  for(const moveEye of eyes)moveEye(gaze,closed*(1-worry)*(1-joy),worry,hurt)
+  for(const moveEye of eyes)moveEye(gaze,closed*(1-worry)*(1-joy),worry,hurt,pet)
   trackMouth(gaze,lips.position)
   lips.position.sub(origin)
   // The corners spread first, then lift. They relax more slowly.
   const ease=T.MathUtils.smootherstep
-  const width=reduced.matches?.35:ease(s,0,.26)*(1-ease(s,.56,1))
-  const lift=reduced.matches?.35:ease(s,.065,.34)*(1-ease(s,.5,.94))
+  const width=Math.max(pet,reduced.matches?.35:ease(s,0,.26)*(1-ease(s,.56,1)))
+  const lift=Math.max(pet,reduced.matches?.35:ease(s,.065,.34)*(1-ease(s,.5,.94)))
   mouth.morphTargetInfluences[0]=width-lift
   mouth.morphTargetInfluences[1]=lift
   caps.forEach((cap,j)=>cap.position.copy(base.ends[j]).multiplyScalar(1-width)

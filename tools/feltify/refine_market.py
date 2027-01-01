@@ -63,11 +63,6 @@ def leaf(t,a):
  z=6+13*u-5*v-1.45*sin(t)*sin(a)+2*abs(v)
  c=dye(.81+.2*cos(16*u+3*abs(v))+.54*exp(-(v/.07)**2),[.09,.31,.009])
  return x,y,z,c
-def heart(t,a):
- x=28*sin(t)*cos(a);y=24*sin(t)*sin(a)
- z=27+18*cos(t)+.4*cos(x*.63)*sin(y*.35)
- c=dye(.9+.22*cos(.5*x-.14*y)+.24*exp(-(x/2)**2),[.26,.47,.039])
- return x,y+2,z,c
 def build(name):
  global guava
  if name in ('grapefruit-slice','guava'):
@@ -79,7 +74,7 @@ def build(name):
  if name=='nectarine':return join((p,c,f),surface(leaf,80,60))
  if name=='lettuce':
   c=c*[1.3,2.25,.74]+[.029,.044,.003]
-  return join((p,c,f),surface(heart))
+
  if name=='lychee':
   c=c*[1.03,.29,.45]+[.036,.002,.004]
  if name=='fresno-chili':

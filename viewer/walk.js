@@ -72,7 +72,7 @@ export function joints(mesh,i,placement){
  return [-1,1].map(sign=>{
   const x=sign*spacing
   const shoulder=insetJoint(mesh.geometry,new V(sign*edge*.78,shoulderY,depth),armRadius/mesh.scale.x)
-  const hip=insetJoint(mesh.geometry,new V(i===45?sign*2:x,i===17||i===20?-14:-base+(i===42?18:i===45?12:10),i===45?-4:-1),legRadius/mesh.scale.x)
+  const hip=insetJoint(mesh.geometry,new V(x,i===17||i===20||i===56||i===45?-14:-base+(i===42?18:10),-1),legRadius/mesh.scale.x)
   return {sign,x,shoulder,hip}
  })
 }
@@ -87,11 +87,11 @@ export function walker(mesh,i,placement){
  const scale=mesh.scale.x
 
  const standingHeight=10.5*scale+legRadius
- let settle=0
+ let settle=.55
  const anchors=mesh.userData.anchors??=joints(mesh,i,placement)
  const sides=anchors.map(anchor=>({...anchor,angle:.42,bend:.28,swing:0,trail:0,next:4+Math.random()*9,gesture:0,reach:0,arm:cord(limbs,armRadius/scale),leg:cord(limbs,legRadius/scale,true)}))
  const direction=new V(),candidate=new V()
- let pause=2.5+Math.random()*6,steps=0,phase=0,elapsed=0,lift=0,panic=0
+ let pause=2.5+Math.random()*6,steps=0,phase=0,elapsed=0,lift=standingHeight,panic=0
  let period=.55
  const start=new T.Quaternion(),target=new T.Quaternion(),axis=new V(0,1,0)
  let turning=0,turnTime=0,escaping=false

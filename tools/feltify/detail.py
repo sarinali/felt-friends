@@ -54,11 +54,15 @@ for key in sys.argv[1:] or models:
    u=(theta*count/(2*np.pi)+j*.48+.5)%1-.5
    relief=np.maximum(relief,np.maximum(0,1-1.78*np.hypot(u,row-j)))
   relief*=np.clip((np.hypot(x,y)-8)/6,0,1)
+  # Taper the husk spikes near the stitches, preserving the original curvature.
+  distance=np.sqrt((x/12)**2+((z+12)/10)**2)
+  fade=np.clip((distance-.68)/.97,0,1)
+  relief*=np.where(y<0,.07+.93*fade*fade*(3-2*fade),1)
   axis=p.copy();axis[:,2]=(z+10)*.63
   p+=axis/np.maximum(1,np.linalg.norm(axis,axis=1))[:,None]*relief[:,None]*5
   c=c*[.62,1.05,.44]*(.63+relief[:,None]*1.3)
- if key!='plum':
-  h={'darkberry':-6,'rasp':-3,'durian':-12}[key]
+ if key in ('darkberry','rasp'):
+  h={'darkberry':-6,'rasp':-3}[key]
   d=-np.percentile(y[(abs(x)<12)&(abs(z-h)<8)],5)
   print('depth',d,flush=True)
   w=np.clip(2-(x/15)**2-((z-h)/10)**2,0,1)*(y<-8)

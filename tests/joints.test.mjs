@@ -19,6 +19,10 @@ for(const [id,[name,file,,scale,,placement]] of catalog.entries()){
  const mesh=new T.Mesh(g,new T.MeshBasicMaterial({side:T.DoubleSide}))
  mesh.scale.setScalar(+scale)
  for(const j of joints(mesh,id,placement)){
+  if(name==="Lettuce"){
+   assert.equal(j.hip.x,j.x)
+   assert.equal(j.hip.z,-1)
+  }
   for(const key of ['hip','shoulder']){
    const radius=(key==="hip"?1.45:1.25)/scale
    assert.deepEqual(insetJoint(g,j[key],radius),j[key],name+" "+j.sign+" "+key)
