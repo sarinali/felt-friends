@@ -1,5 +1,6 @@
 """Dress the scanned cob with rows of kernels and folded husk leaves."""
 import bpy
+from mathutils.bvhtree import BVHTree
 import numpy as np
 from numpy import sin, cos, pi
 
@@ -72,5 +73,16 @@ def dress(obj, pigment):
     g.polygons.foreach_set('use_smooth',np.ones(len(g.polygons),dtype=bool))
     g.update()
     obj.data = g
-    obj['wool_scale'] = .42
+    # Keep a little wool in the seams. Spend most strands on exposed surfaces.
+    tree = BVHTree.FromPolygons(xyz.tolist(), np.vstack(indices).tolist(), all_triangles=True)
+    def exposure(face):
+        normal = face.normal
+        hit = tree.ray_cast(face.center + normal*.00002, normal)[3]
+        if hit is None:
+            return 1.
+        return .035 + .32*min(1., hit/.004)
+
+    weights = np.fromiter((exposure(f) for f in g.polygons), dtype='f')
+    g.attributes.new('wool_density', 'FLOAT', 'FACE').data.foreach_set('value', weights)
+    obj['wool_scale'] = .62
     return np.vstack(colors)

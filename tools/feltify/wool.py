@@ -14,6 +14,12 @@ def grow(obj,pigment,index,density):
 
  count=int(np.clip(areas.sum()*7900000*density,8000,218000))
  steps=12
+ # Optional per-face weights redistribute a fixed strand budget.
+ weights_attr=mesh.attributes.get('wool_density')
+ if weights_attr is not None:
+  distribution=np.empty(len(mesh.polygons),dtype='f')
+  weights_attr.data.foreach_get('value',distribution)
+  areas*=distribution[[f.polygon_index for f in mesh.loop_triangles]]
  idx=rng.choice(len(areas),count,p=areas/areas.sum())
  u,v=rng.random((2,count))
  u=np.sqrt(u)
