@@ -2,6 +2,56 @@ import type { FacePlacement } from './catalog.ts'
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 const V = T.Vector3
+// All face samples are parallel rays through the untransformed mesh. Index the
+// projected triangle bounds once, then test only the cell under each stitch.
+export function faceSurface(geometry: T.BufferGeometry) {
+  const positions = geometry.getAttribute('position')
+  const indices = geometry.getIndex()
+  if (!indices) throw Error('Face placement requires an indexed mesh')
+  if (!geometry.boundingBox) geometry.computeBoundingBox()
+  const { min, max } = geometry.boundingBox!
+  const side = 32
+  const cells = Array.from({ length: side * side }, () => [] as number[])
+  const sx = side / (max.x - min.x || 1),
+    sy = side / (max.y - min.y || 1)
+  const col = (x: number) => Math.min(side - 1, Math.max(0, Math.floor((x - min.x) * sx)))
+  const row = (y: number) => Math.min(side - 1, Math.max(0, Math.floor((y - min.y) * sy)))
+  const a = new V(),
+    b = new V(),
+    c = new V()
+  function triangle(i: number) {
+    a.fromBufferAttribute(positions, indices!.getX(i))
+    b.fromBufferAttribute(positions, indices!.getX(i + 1))
+    c.fromBufferAttribute(positions, indices!.getX(i + 2))
+  }
+  for (let i = 0; i < indices.count; i += 3) {
+    triangle(i)
+    const right = col(Math.max(a.x, b.x, c.x)),
+      top = row(Math.max(a.y, b.y, c.y))
+    const left = col(Math.min(a.x, b.x, c.x))
+    for (let y = row(Math.min(a.y, b.y, c.y)); y <= top; y++) {
+      for (let x = left; x <= right; x++) cells[y * side + x].push(i)
+    }
+  }
+  const ray = new T.Ray(new V(), new V(0, 0, -1)),
+    hit = new V()
+  function intersect(origin: T.Vector3) {
+    ray.origin.copy(origin)
+    let nearest: T.Vector3 | null = null
+    for (const i of cells[row(origin.y) * side + col(origin.x)]) {
+      triangle(i)
+      if (ray.intersectTriangle(a, b, c, true, hit) && (!nearest || hit.z > nearest.z))
+        nearest = hit.clone()
+    }
+    return nearest
+  }
+  return {
+    intersect,
+    clear: () => {
+      cells.length = 0
+    },
+  }
+}
 export function face(mesh: T.Mesh, i: number, placement?: FacePlacement) {
   const group = new T.Group()
   const shape = mesh.geometry
@@ -29,9 +79,10 @@ export function face(mesh: T.Mesh, i: number, placement?: FacePlacement) {
       [0.00085, -0.001, 0],
       [0.00076, -0.019, 0],
     ][i]
+  const surface = faceSurface(shape)
   function sample(x: number, y: number, h: number) {
     const origin = new V(x0 + x * unit, y0 + y * unit, 0.1)
-    const p = new T.Raycaster(origin, new V(0, 0, -1)).intersectObject(mesh, false)[0]?.point
+    const p = surface.intersect(origin)
     if (!p) return null
     // Keep both eyes at the same depth over the uneven grape clusters.
     if (i === 10) {
@@ -192,6 +243,8 @@ export function face(mesh: T.Mesh, i: number, placement?: FacePlacement) {
   group.add(lips)
   const trackMouth = surfaceTrack(0, -7.25, 1.48)
   const origin = point(0, -7.25, 1.48)
+  // Animation uses the sampled tracks, so the triangle grid can be released.
+  surface.clear()
   const caps = base.ends.map((pos) => bead(lips, stitch, pos, radius))
   const mouth = new T.Mesh(base.tube, stitch)
   mouth.castShadow = true

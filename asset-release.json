@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0-rc.2",
+  "version": "1.0.0-rc.4",
   "characters": [
     {
       "name": "Apple",
@@ -785,7 +785,7 @@
     "viewer/market.ts": "15278462a4bc46d4fd72044e9a996994754d8dd42ce21adbe03e01e44463f25d",
     "viewer/savory.ts": "c2b2b7698a71a3711b3fd6644def3f7b54d1100b806b6a7e8148b09a84e1ab69",
     "viewer/harvest.ts": "f261a963472c45518d51302488a8ca5c537ae98fe05894906346384d9fd2ff26",
-    "viewer/faces.ts": "4479e7385f0338f099157f9b9b84c71875ada0d2f4bcb039742d0fcb2df9fc34",
+    "viewer/faces.ts": "bb30d231ed13e2d99f7b4d3023beb97716402f4c8d939e01a9be4f2ce2227d9b",
     "viewer/joints.ts": "05051f73cad67443d5169cc76f9629e650da8acf5496f417b1693890dca995f0",
     "viewer/walk.ts": "825c016754281b04671684155bb75362c14d7f012587e5682aa41c4756bb8db4",
     "viewer/wool.ts": "6e4147012a6049779aa56bff80521bee7a548eb768849e253b44b62813bb887a",
@@ -915,7 +915,7 @@
     "sources/passion-fruit.blend": "77269695ec9dc179e1b4be30f6f7cacdce6fda3c88646731e6cb4199238dd9ed"
   },
   "archives": {
-    "felt-friends-1.0.0-rc.2-library.zip": "9008d8f3269e1679e8607841f0c062cffc979d69050d23f3baec414b8d37852c",
-    "felt-friends-1.0.0-rc.2-models-01.zip": "f3dbcd62e2ea98b9d872c4d5ca728cae0437505e69045d7a9f9dc0a53512b94f"
+    "felt-friends-1.0.0-rc.4-library.zip": "4c6cc224ec5d089354ec147d53b992406dd527175c1f682062206ec8ed02c729",
+    "felt-friends-1.0.0-rc.4-models-01.zip": "d2a7516414a7383f27c7a637a85737713e1b3e1984cc288a344faeceb87e27e4"
   }
 }
