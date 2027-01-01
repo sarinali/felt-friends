@@ -40,3 +40,22 @@ The browser checks their version before reuse. An unchanged model receives an HT
 
 The [release checklist](release-plan.md) applies to model, catalog, credit, pose, and export changes.
 The verification command compares the current inputs with the last complete bundle. It also tests archive splitting, overwrite protection and corruption detection.
+
+## Deploy the viewer to Vercel
+
+The [production site](https://felt-friends-nu.vercel.app/) uses a static deployment in the `nirvo/felt-friends` project.
+The first two models ship with the viewer. Vercel forwards other model requests to the matching GitHub commit.
+The JavaScript bundle includes the click, lift, and drop sounds.
+
+Run `npm run verify` before committing the production build. Push the matching source, manifest and `dist/` files to GitHub.
+For an authorized deployment, run these commands from the repository root with the Vercel CLI signed in.
+
+```sh
+site=$(node tools/vercel-stage.mjs) &&
+  vercel link --cwd "$site" --yes --scope nirvo --project felt-friends &&
+  vercel deploy --cwd "$site" --prod --yes --scope nirvo &&
+  node tests/deployed.mjs
+```
+
+The staging script reads committed files only. Keep release archives and the source directory out of the upload.
+GitHub pushes alone do not update this deployment.
