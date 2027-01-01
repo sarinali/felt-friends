@@ -80,6 +80,6 @@ def half(o, seed, voxel):
     return rgb
 
 felting.rebuild=half
-sys.argv=['feltify.py',str(src),'--density','.65','--output',str(out)]
+sys.argv=['feltify.py',str(src),'--density','.65','--force','--output',str(out)]
 runpy.run_path(str(Path(__file__).resolve().parent/'feltify.py'),run_name='__main__')
 (out/'avocado-scan.felt').replace(out/'avocado-scan.bin')

@@ -5,15 +5,16 @@
   "scripts": {
     "start": "node serve.mjs",
     "build": "vite build",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "verify": "npm test && node --test tests/feltify.integration.mjs && npm run build"
   },
   "dependencies": {
-    "three": "0.188.0",
-    "@dimforge/rapier3d-compat": "0.21.0"
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "three": "0.188.0"
   },
   "devDependencies": {
+    "draco3d": "1.5.9",
     "playwright": "1.66.1",
-    "vite": "8.4.6",
-    "draco3d": "1.5.9"
+    "vite": "8.4.6"
   }
 }

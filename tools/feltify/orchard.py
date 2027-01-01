@@ -7,5 +7,5 @@ for name,angles in models.items():
  if len(sys.argv)>1 and name not in sys.argv[1:]:continue
  src=base/'sources'
  tint={'whole-avocado':['--wool-tint','4.2','6','1.3'],'purple-grape-bunch':['--wool-tint','.78','.39','.93']}.get(name,[])
- subprocess.run([sys.executable,Path(__file__).resolve().parent/'feltify.py',src/(name+'.glb'),'--orient',*map(str,angles),'--density','.64',*tint,'--output',src],check=True)
+ subprocess.run([sys.executable,Path(__file__).resolve().parent/'feltify.py',src/(name+'.glb'),'--orient',*map(str,angles),'--density','.64',*tint,'--force','--output',src],check=True)
  shutil.move(src/(name+'.felt'),src/(name+'.bin'))

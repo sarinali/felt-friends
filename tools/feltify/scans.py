@@ -12,6 +12,6 @@ models={
 for name,(angles,tint) in models.items():
  if len(sys.argv)>1 and name not in sys.argv[1:]:continue
  stem=name+'-raw'
- subprocess.run([sys.executable,Path(__file__).resolve().parent/'feltify.py',src/'scans'/(stem+'.glb'),'--scan','--orient',*map(str,angles),'--wool-tint',*map(str,tint),'--voxel-mm','.62','--density','.92','--output',src],check=True)
+ subprocess.run([sys.executable,Path(__file__).resolve().parent/'feltify.py',src/'scans'/(stem+'.glb'),'--scan','--orient',*map(str,angles),'--wool-tint',*map(str,tint),'--voxel-mm','.62','--density','.92','--force','--output',src],check=True)
  for ext,dest in [('felt','bin'),('blend','blend')]:
   shutil.move(src/(stem+'.'+ext),src/(name+'.'+dest))

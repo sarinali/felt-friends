@@ -70,9 +70,9 @@ Mint released the three source models under CC0. The sources folder includes the
 Rebuild the new assets with these commands. Copy each output .felt file to the matching .bin name in sources after conversion.
 
 ```
-./feltify sources/lemon.glb --orient 0 90 0 --output sources
-./feltify sources/banana.glb --orient 0 -32 90 --output sources
-./feltify sources/dragon.glb --orient 0 0 -120 --dragon-face --output sources
+./feltify sources/lemon.glb --orient 0 90 0 --force --output sources
+./feltify sources/banana.glb --orient 0 -32 90 --force --output sources
+./feltify sources/dragon.glb --orient 0 0 -120 --dragon-face --force --output sources
 ```
 
 Click a fruit for a grin. The fruits walk independently and swing their arms. Body contact makes both wince and step away. Only the simple body colliders trigger this response. Reduced motion disables autonomous walks.

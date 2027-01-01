@@ -13,7 +13,7 @@ The first conversion needs internet access to install Python 3.13 and Blender's 
 ```
 
 Without `--output`, Feltify creates a folder beside the input file with the suffix ` - felt`.
-Choose a new output folder to keep earlier conversions.
+Feltify stops if either output exists. Use `-o` to choose another folder or `--force` to replace the files.
 
 | Option | Effect |
 | --- | --- |
