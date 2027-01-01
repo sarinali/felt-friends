@@ -1,4 +1,4 @@
-"""Build the nine revised web models from the original scans and new felt shapes."""
+"""Build the revised web models from the original scans and new felt shapes."""
 from pathlib import Path
 import sys, bpy, numpy as np
 from numpy import sin,cos,pi,exp
@@ -63,7 +63,35 @@ def leaf(t,a):
  z=6+13*u-5*v-1.45*sin(t)*sin(a)+2*abs(v)
  c=dye(.81+.2*cos(16*u+3*abs(v))+.54*exp(-(v/.07)**2),[.09,.31,.009])
  return x,y,z,c
+def fig_half(t,a):
+ # Longitudinal cut with a rounded back and narrow neck.
+ r=sin(t)
+ h=r*sin(a)
+ width=34*(1-.37*h-.31*exp(-((h-.78)/.23)**2))
+ x=width*r*cos(a)+3*h**3
+ y=47*h
+ front=t<pi/2
+ z=14+np.where(front,1.25*cos(t),width*cos(t))
+ # Draw the radial pulp around a center below the neck.
+ u=x/width
+ v=(h+.14)/.89
+ radius=np.hypot(u,v)
+ angle=np.arctan2(v,u)
+ grain=rng.normal(0,1,len(r))
+ veins=sin(54*angle+6*radius)+.6*sin(93*angle-9*radius)
+ c=dye(.91+.1*sin(14*a)+.06*grain,[.16,.033,.135])
+ flesh=front&(r<.974)
+ c[flesh]=[.96,.72,.39]
+ pulp=flesh&(radius<.79+.019*veins)
+ c[pulp]=dye(.86+.13*veins[pulp]+.13*grain[pulp],[.84,.065,.105])
+ seeds=pulp&(sin(72*angle+5*radius)>.55)&(cos(105*radius+3*sin(19*angle))>.62)
+ c[seeds]=[1,.58,.21]
+ z[pulp]+=.17*veins[pulp]+.12*grain[pulp]
+ z[seeds]+=.32
+ return x,y,z,c
+
 def build(name):
+ if name=='fig':return surface(fig_half,384,240)
  global guava
  if name in ('grapefruit-slice','guava'):
   guava=name=='guava'
@@ -92,7 +120,7 @@ def build(name):
   c=c*[.5,1.12,.59]+dye((.5+.5*cos(8*a+.04*x))**3,[.21,.28,.025])
   y+=3*(x/48)**2
  return p,c,f
-for name in sys.argv[1:] or 'grapefruit-slice guava pomelo nectarine lettuce lychee fresno-chili zucchini cucumber'.split():
+for name in sys.argv[1:] or 'fig grapefruit-slice guava pomelo nectarine lettuce lychee fresno-chili zucchini cucumber'.split():
  rng=np.random.default_rng(345)
  p,c,f=build(name)
  p=p*.001;c=c.clip(0,1)
@@ -100,7 +128,7 @@ for name in sys.argv[1:] or 'grapefruit-slice guava pomelo nectarine lettuce lyc
  mesh.from_pydata((p[:,[0,2,1]]*[1,-1,1]).tolist(),[],f.tolist())
  mesh.update()
  obj=bpy.data.objects.new(name,mesh)
- obj['wool_scale']=.67 if name in ('grapefruit-slice','guava') else .91
+ obj['wool_scale']=.52 if name=='fig' else .67 if name in ('grapefruit-slice','guava') else .91
  strands=grow(obj,c,1,.86)
  path=root/(name+'.bin')
  with path.with_suffix('.tmp').open('wb') as out:

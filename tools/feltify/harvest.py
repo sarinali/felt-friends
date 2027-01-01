@@ -43,6 +43,12 @@ def smooth(n,folder):
         press_face(m,*patches[n])
     m.update()
     pigment=np.array([a.color[:3] for a in m.color_attributes['Pigment'].data])
+    if n=='passion-fruit':
+        # Blender's negative Y faces the camera. Fade the plum dye before the cut rim.
+        back=np.clip((np.array([v.co.y for v in m.vertices])+.021)/.013,0,1)[:,None]
+        pigment*=1-back*np.array([.63,.925,.55])
+        m.color_attributes['Pigment'].data.foreach_set('color',
+            np.column_stack((pigment,np.ones(len(pigment)))).astype('f').ravel())
     export(ob,pigment,folder/(n+'.felt'),915,.55)
     bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(folder/(n+'.blend')))
