@@ -35,5 +35,5 @@ for(const [id,[name,file,,scale,,placement]] of catalog.entries()){
   }
  }
 }
-assert.ok(catalog.length>=53)
+assert.ok(catalog.length>=58)
 console.log("Checked",catalog.length*4,"joint anchors")

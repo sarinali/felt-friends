@@ -9,9 +9,7 @@ Pick a fruit or vegetable, watch it walk, and lift it to see its expression.
 With Node.js 22.22.3 installed, run `npm start` from the repository root.
 Open [Felt Studio](http://127.0.0.1:5188) and select **Produce**.
 
-Sweep the pointer over a character or rub it sideways to see it blush and close its eyes.
-Drag upward to lift it. Hold Shift while you drag to rotate it.
-Double-click to inspect the fibers.
+Drag upward to lift a character. Select **How to play** for [all controls](docs/controls.md).
 
 ## Turn a model into felt
 

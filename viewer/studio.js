@@ -318,7 +318,22 @@ function strokeOver(e){
  item.petUntil=now+720
  dirty=true
 }
-canvas.onpointerleave=()=>{stroke=null}
+let cursor=null
+canvas.addEventListener('pointermove',e=>{cursor={clientX:e.clientX,clientY:e.clientY}})
+canvas.onpointerleave=()=>{stroke=null;cursor=null}
+document.addEventListener('keydown',e=>{
+ if(!e.shiftKey||e.code!=='KeyD'||e.altKey||e.ctrlKey||e.metaKey||e.repeat||editing||drag||!cursor)return
+ cast(cursor)
+ const hit=caster.intersectObjects(items.map(o=>o.mesh),false)[0]
+ const item=items.find(o=>o.mesh===hit?.object)
+ if(!item)return
+ const {mesh,body}=item
+ mesh.rotateOnWorldAxis(new V(0,1,0),Math.PI/4)
+ body.setRotation(mesh.quaternion,true)
+ if(body.isKinematic())body.setNextKinematicRotation(mesh.quaternion)
+ mesh.updateMatrix()
+ dirty=true
+})
 canvas.ondblclick=e=>{
 
  cast(e)
@@ -516,7 +531,7 @@ $('#picker').addEventListener('selection',({detail})=>{
  }
  for(const [name,url,artist,license] of rows){
   const row=document.createElement('div')
-  row.append(link(name,url),' by '+artist+' · ',link(license,license==='CC0'?'https://polyhaven.com/license':'https://creativecommons.org/licenses/by/4.0/'))
+  row.append(link(name,url),' by '+artist+' · ',link(license,license==='CC0'?'https://creativecommons.org/publicdomain/zero/1.0/':'https://creativecommons.org/licenses/by/4.0/'))
   panel.append(row)
  }
  if(rows.some(r=>r[3]!=='CC0'))panel.append('CC BY models optimized by paprika3D. ')

@@ -19,5 +19,5 @@ export const market=[
  ['Artichoke','globe-artichoke','#91a960',1.04,[.00089,.009,0],[42,0,18]],
  ['Butternut squash','butternut-squash','#eab066',1.42,[.00076,-.022,0],[25,-24,11]],
  ['Turnip','white-turnip','#be76b5',.96,[.0008,.001,0],[28,-6,13]],
- ['Passion fruit','passion-fruit','#864669',.72,[.00097,0,0],[46,-8,12]]
+ ['Passion fruit','passion-fruit','#864669',.72,[.00097,0,0],[51,-8,19]]
 ]

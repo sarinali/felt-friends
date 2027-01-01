@@ -6,13 +6,14 @@
 <title>Felt friends</title>
 <link rel="icon" href="data:,">
 <style>
-body{margin:0;background:#131716;overflow:hidden}
+:root{--font:"Comic Sans MS","Chalkboard SE","Comic Neue",cursive}
+body{font-family:var(--font);margin:0;background:#131716;overflow:hidden}
 canvas{display:block;touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}
-#status{position:fixed;top:44%;width:100%;text-align:center;color:white;font:16px system-ui;pointer-events:none}
+#status{position:fixed;top:44%;width:100%;text-align:center;color:white;font:16px var(--font);pointer-events:none}
 #picker{
  position:fixed;bottom:max(3.5vh,env(safe-area-inset-bottom),14px);left:50%;transform:translateX(-50%);
- color:#fff3e2;font:500 14px system-ui,sans-serif
+ color:#fff3e2;font:500 15px var(--font)
 }
 #picker-toggle,nav{
  background:rgba(35,28,24,.94);border:1px solid #fff4df36;box-shadow:0 5px 22px #0003;
@@ -20,7 +21,7 @@ canvas:active{cursor:grabbing}
 }
 button{
  display:flex;align-items:center;gap:8px;border:none;font:inherit;background:none;color:inherit;
- cursor:pointer;border-radius:24px;white-space:nowrap;transition:background .15s,color .15s
+ cursor:pointer;border-radius:8px;white-space:nowrap;transition:background .15s,color .15s
 }
 button:focus-visible{outline:2px solid #ffd590;outline-offset:2px}
 #picker-toggle{height:44px;padding:0 16px;gap:10px}
@@ -32,11 +33,11 @@ button:focus-visible{outline:2px solid #ffd590;outline-offset:2px}
 #swatches i{width:13px;height:13px;border-radius:50%;border:1.5px solid #30251e;margin-left:-4px}
 #count{font-size:12px;font-variant-numeric:tabular-nums;color:#e6d7c5}
 nav:not([hidden]){
- display:grid;grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr));
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(148px,100%),1fr));
  position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);
  width:min(854px,94vw);max-height:42vh;max-height:42dvh;box-sizing:border-box;
  overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bcaa96 transparent;
- padding:12px;gap:6px;border-radius:22px
+ padding:12px;gap:6px;border-radius:12px
 }
 nav button{height:42px;padding:0 9px;gap:6px;background:#ffffff0b;font-size:13px}
 nav button::before{
@@ -52,26 +53,62 @@ nav button[aria-busy=true]::after{content:"…"}
 #picker[data-mode=blocked] nav button:disabled{filter:grayscale(1);opacity:.42;cursor:not-allowed}
 #picker[data-mode=blocked] nav button:disabled::after{content:""}
 #retest[hidden],#meter:empty{display:none}
-#notice{display:flex;align-items:center;gap:10px;justify-content:center;position:fixed;left:50%;transform:translateX(-50%);top:12px;max-width:92vw;color:#fff2db;background:#241b16eb;border-radius:18px;font:13px system-ui;z-index:2}
+#notice{display:flex;align-items:center;gap:10px;justify-content:center;position:fixed;left:50%;transform:translateX(-50%);top:12px;max-width:92vw;color:#fff2db;background:#241b16eb;border-radius:8px;font:13px var(--font);z-index:2}
 #meter:not(:empty){padding:10px 14px}
 #retest{background:#f8deb2;color:#422815;padding:6px 12px;margin-right:5px}
 nav:not([hidden]){max-height:min(65dvh,calc(100dvh - 155px))}
 @media(max-width:400px){nav button{gap:6px;font-size:12px;padding:0 9px}}
 @media(prefers-reduced-motion:reduce){button,#picker-toggle svg{transition:none}}
-#pause,.tag{position:fixed;background:#231c18ed;color:#fff3e2;border:1px solid #fff4df36;box-shadow:0 3px 12px #0003;border-radius:20px}
+#pause,.tag{position:fixed;background:#231c18ed;color:#fff3e2;border:1px solid #fff4df36;box-shadow:0 3px 12px #0003;border-radius:8px}
 #pause{top:12px;left:14px;width:36px;height:36px;justify-content:center;z-index:3}
 #pause:hover{background:#49392e}
 #pause[aria-pressed=true] path{d:path("M5 2L15 8L5 14Z")}
-.tag{pointer-events:none;transform:translate(-50%,-100%);font:600 14px system-ui;text-align:center;padding:4px 11px;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{pointer-events:none;transform:translate(-50%,-100%);font:600 14px var(--font);text-align:center;padding:4px 11px;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 input.tag{pointer-events:auto;width:135px;outline:2px solid #ffd590;z-index:4;font-size:16px}
 #picker{z-index:1}
+#guide{position:fixed;top:12px;left:14px;z-index:2;color:#fff4e4;font-size:14px}
+#guide-toggle,#guide-list{background:#231c18ed;border:1px solid #fff4df36;box-shadow:0 3px 12px #0003;backdrop-filter:blur(12px)}
+#guide-toggle{height:36px;padding:0 12px;margin-left:44px;font-weight:bold;gap:12px}
+#guide-toggle:hover{background:#49392e}
+#guide-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+#guide-list{list-style:none;margin:8px 0 0;padding:8px 14px;border-radius:10px;max-height:calc(100dvh - 150px);overflow:auto}
+#guide-list li{display:flex;align-items:center;gap:10px;min-height:29px;line-height:1.35}
+#guide-list svg{width:17px;height:17px;flex:none;fill:none;stroke:#ffcf94;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#guide-list li:first-child svg{stroke:#ff9baa}
+#guide-list strong{color:#ffdbad}
+#notice{z-index:3}
+#credit{top:8px;max-height:18dvh}
+#guide{pointer-events:none}
+#guide-toggle,#guide-list{pointer-events:auto}
+#picker{z-index:4}
+@media(max-width:760px){
+ #guide{font-size:13px}
+ #notice{top:56px;width:max-content}
+ #credit{top:56px;max-height:12dvh}
+ body:has(#meter:not(:empty)) #credit{top:110px}
+ #guide-list{max-width:calc(100vw - 65px)}
+}
 </style>
 </head>
 <body>
-<canvas aria-label="Felt friends. Stroke a character to make it blush. Drag to lift, shift-drag to turn, double-click to name, shift-double-click to inspect."></canvas>
+<canvas aria-label="Felt friends. Stroke a character to make it blush. Click for a smile. Hover and press Shift+D to turn 45 degrees. Drag to lift, shift-drag to turn, double-click to name, shift-double-click to inspect."></canvas>
 <button id="pause" aria-label="Pause movement" title="Pause movement" aria-pressed="false">
  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>
 </button>
+<aside id="guide" aria-label="Controls">
+ <button id="guide-toggle" aria-expanded="false" aria-controls="guide-list">How to play
+  <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8 10.5 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ </button>
+ <ul id="guide-list" hidden>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 14 3 8.5C3 3 9 2 12 7c3-5 9-4 9 1.5C21 14 12 20 12 20Z"/></svg><span>Stroke to pet.</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM8 14q4 6 8 0M9 9v1m6-1v1"/></svg><span>Click for a big smile.</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V4m-6 6 6-6 6 6M4 18v3h16v-3"/></svg><span>Drag up to lift.</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8a8 8 0 1 1-1 7M5 3v5h5"/></svg><span>Shift-drag to rotate freely.</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l6 17 3-7 7-3zM14 14l6 6"/></svg><span>Hover and press <strong>Shift+D</strong> to turn 45°.</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l5-1L21 7l-4-4L4 16zM14 6l4 4"/></svg><span>Double-click to name.</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6M10 7v6M7 10h6"/></svg><span>Shift + double-click to zoom.</span></li>
+ </ul>
+</aside>
 <div id="status" role="status"></div>
 <div id="notice"><span id="meter" role="status"></span><button hidden id="retest">Retest</button></div>
 <div id="picker">
@@ -86,12 +123,23 @@ input.tag{pointer-events:auto;width:135px;outline:2px solid #ffd590;z-index:4;fo
 <div id="loading" hidden></div>
 <script>
 {
+ const guide=document.getElementById('guide-list')
+ const helpButton=document.getElementById('guide-toggle')
+ function showGuide(open){
+  guide.hidden=!open
+  helpButton.setAttribute('aria-expanded',String(open))
+ }
+ const roomy=matchMedia('(min-width:1180px) and (min-height:640px)')
+ showGuide(roomy.matches)
+ roomy.addEventListener('change',()=>showGuide(roomy.matches))
+ helpButton.onclick=()=>{expand(false);showGuide(guide.hidden)}
  const picker=document.getElementById('picker')
  const toggle=document.getElementById('picker-toggle')
  const list=document.getElementById('fruit-list')
  const count=document.getElementById('count')
  const swatches=document.getElementById('swatches')
  function expand(open){
+  if(open)showGuide(false)
   list.hidden=!open
   update()
   toggle.setAttribute('aria-expanded',String(open))
@@ -101,6 +149,7 @@ input.tag{pointer-events:auto;width:135px;outline:2px solid #ffd590;z-index:4;fo
   if(!list.hidden&&!picker.contains(e.target)&&!e.target.closest('#notice, #credit'))expand(false)
  })
  document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!guide.hidden&&!e.target.matches('input'))showGuide(false)
   if(e.key==='Escape'&&!list.hidden){expand(false);toggle.focus()}
  })
  document.addEventListener('focusin',e=>{
@@ -120,6 +169,6 @@ input.tag{pointer-events:auto;width:135px;outline:2px solid #ffd590;z-index:4;fo
 }
 </script>
 <script type="module" src="/viewer/studio.js"></script>
-<aside id="credit" hidden style="position:fixed;top:8px;right:10px;color:white;background:#211b18ed;padding:8px 12px;border-radius:10px;font:12px/1.5 system-ui;max-width:80vw;max-height:18dvh;overflow:auto"></aside>
+<aside id="credit" hidden style="position:fixed;right:10px;color:white;background:#211b18ed;padding:8px 12px;border-radius:10px;font:12px/1.5 var(--font);max-width:80vw;overflow:auto"></aside>
 </body>
 </html>
