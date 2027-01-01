@@ -6,7 +6,8 @@
     "start": "node serve.mjs",
     "build": "vite build",
     "test": "node --test tests/*.test.mjs",
-    "verify": "npm test && node --test tests/feltify.integration.mjs && npm run build"
+    "verify": "npm test && node --test tests/feltify.integration.mjs && npm run build",
+    "models": "node tests/models.test.mjs --write"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "0.21.0",

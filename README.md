@@ -24,7 +24,7 @@ The same folder contains `model.felt` for the web viewer.
 
 ## Explore the project
 
-- [Models](sources/) · Download individual Blender files, web meshes, and source scans.
+- [Models](docs/models.md) · Find a character by name or browse the [source scans](sources/).
 - [Feltify](tools/feltify/) · Choose a file format, color, or fiber density.
 - [Studio guide](docs/studio.md) · Rebuild the collection and run the tests.
 - [Credits](CREDITS.md) · Check the source and license for each model.
