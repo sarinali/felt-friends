@@ -12,7 +12,7 @@
     "format": "prettier --write viewer/*.ts",
     "lint": "oxlint -D typescript/no-explicit-any -D typescript/ban-ts-comment --deny-warnings viewer",
     "test:faces": "node tests/blush.mjs",
-    "test:browser": "node tests/model-editor.mjs && node tests/credits.mjs",
+    "test:browser": "node tests/model-editor.mjs && node tests/credits.mjs && node tests/produce-browser.mjs",
     "release:build": "python3 tools/release.py build",
     "release:check": "python3 tools/release.py check",
     "release:verify": "python3 tools/release.py check --local",

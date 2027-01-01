@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Felt friends</title>
+<link vite-ignore rel="preload" href="/sources/wool0.bin" as="fetch" crossorigin>
+<link vite-ignore rel="preload" href="/sources/wool1.bin" as="fetch" crossorigin>
 <link rel="icon" href="data:,">
 <style>
 :root{--font:"Comic Sans MS","Chalkboard SE","Comic Neue",cursive}
@@ -49,7 +51,20 @@ nav button:hover{background:#ffffff20}
 nav button[aria-pressed=true]{background:#fff1dd;color:#392622}
 nav button[aria-pressed=true]::after{content:"✓";color:#754532;font-size:13px}
 nav button:disabled{opacity:.58;cursor:wait}
-nav button[aria-busy=true]::after{content:"…"}
+nav button[data-failed=true]{background:#60332c;color:#ffdfc8}
+nav button[data-failed=true]::after{content:"↻";color:inherit;font-size:19px}
+nav button[aria-busy=true]{background:#fff1dd;color:#392622;opacity:1}
+nav button[aria-busy=true]::after,#load-label:not(:empty)::before{
+ content:"";width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;
+ border-radius:50%;flex:none;animation:turn .8s linear infinite
+}
+#load-label:not(:empty){display:flex;align-items:center;gap:8px;font-size:13px;color:#ffe3af}
+#load-label:not(:empty)~#count,#picker-toggle:has(#load-label:not(:empty)) #swatches{display:none}
+#picker-toggle{max-width:96vw}
+nav button[aria-busy=true]::after{color:#754532}
+@keyframes turn{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){nav button[aria-busy=true]::after,#load-label:not(:empty)::before{animation:none}}
+@media(max-width:380px){#picker-toggle:has(#load-label:not(:empty)) #produce-title{display:none}}
 #picker[data-mode=blocked] nav button:disabled{filter:grayscale(1);opacity:.42;cursor:not-allowed}
 #picker[data-mode=blocked] nav button:disabled::after{content:""}
 #retest[hidden],#meter:empty{display:none}
@@ -135,8 +150,8 @@ nav:not([hidden]){max-height:min(65dvh,calc(100dvh - 155px))}
 <div id="status" role="status"></div>
 <div id="notice"><span id="meter" role="status"></span><button hidden id="retest">Retest</button></div>
 <div id="picker">
- <button id="picker-toggle" type="button" aria-expanded="false" aria-controls="fruit-list">
-  <span id="swatches" aria-hidden="true"></span>Produce <span id="count"></span>
+ <button id="picker-toggle" type="button" disabled aria-label="Produce" aria-expanded="false" aria-controls="fruit-list">
+  <span id="swatches" aria-hidden="true"></span><span id="produce-title">Produce</span><span id="load-label" role="status">Starting…</span><span id="count"></span>
   <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
    <path d="M1.5 8 6 3.5 10.5 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>

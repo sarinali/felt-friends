@@ -1,3 +1,4 @@
+import { ModelCache } from './model-cache.ts'
 import { enableSounds, playSound } from './sounds.ts'
 import { $ } from './controls.ts'
 import type { Item, Drag, Model } from './types.ts'
@@ -226,11 +227,25 @@ rim.intensity = 4.35
 fill.intensity = 0.29
 scene.background.set(0x131716)
 let world: R.World
-async function character(id: number): Promise<Model> {
+const modelCache = new ModelCache()
+const loadLabel = $('#load-label')
+async function character(id: number, initial: boolean): Promise<Model> {
   const [, file, , build] = species[id]
-  const response = await fetch('/sources/' + file + '.bin')
-  if (!response.ok) throw Error(file)
-  const { geometry, fibers, felt } = unpack(await response.arrayBuffer(), key, rim, fill, file)
+  let data = modelCache.get(file)
+  if (!data) {
+    const response = await fetch('/sources/' + file + '.bin', {
+      signal: AbortSignal.timeout(90000),
+    })
+    if (!response.ok) throw Error(file)
+    data = await response.arrayBuffer()
+    modelCache.put(file, data)
+  }
+  if (!initial) {
+    loadLabel.textContent = 'Preparing ' + species[id][0] + '…'
+    // Let the browser paint before synchronous geometry and physics work.
+    await new Promise<void>((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)))
+  }
+  const { geometry, fibers, felt } = unpack(data, key, rim, fill, file)
   const mesh = new T.Mesh(geometry, felt)
   mesh.add(fibers)
   mesh.castShadow = mesh.receiveShadow = true
@@ -350,9 +365,7 @@ const guard = new FrameGuard((g) => {
     ? 'Additions paused at ' + g.fps + ' fps. Remove a character or retest.'
     : g.state === 'retesting'
       ? 'Checking speed…'
-      : g.state === 'loading'
-        ? 'Loading…'
-        : ''
+      : ''
   $('#retest').hidden = !blocked
   for (const b of $('nav').querySelectorAll('button'))
     b.disabled = !g.allowsAdd && b.getAttribute('aria-pressed') !== 'true'
@@ -382,6 +395,10 @@ async function toggle(id: number, button: HTMLButtonElement, initial = false) {
   if (!current && !initial && (loading || !guard.allowsAdd)) return
   if (!current && !initial) {
     loading = true
+    button.removeAttribute('data-failed')
+    button.removeAttribute('title')
+    loadLabel.textContent = 'Loading ' + species[id][0] + '…'
+    $('#status').textContent = ''
     guard.beginLoad()
     button.setAttribute('aria-busy', 'true')
   }
@@ -392,7 +409,7 @@ async function toggle(id: number, button: HTMLButtonElement, initial = false) {
       items.splice(items.indexOf(current), 1)
       release(current)
     } else {
-      const o = await character(id)
+      const o = await character(id, initial)
       const body = world.createRigidBody(
         R.RigidBodyDesc.kinematicPositionBased()
           .setCcdEnabled(true)
@@ -455,17 +472,21 @@ async function toggle(id: number, button: HTMLButtonElement, initial = false) {
     button.setAttribute('aria-pressed', String(!current))
     $('#status').textContent = items.length ? '' : 'Choose a fruit to start'
   } catch (e) {
+    modelCache.remove(species[id][1])
     console.error(e)
+    button.dataset.failed = 'true'
+    button.title = 'Select again to retry'
     $('#status').textContent = 'Could not load ' + species[id][0] + '. Try again.'
   } finally {
     button.removeAttribute('aria-busy')
-    if (!current && !initial) loading = false
+    if (!current && !initial) {
+      loading = false
+      loadLabel.textContent = ''
+    }
     if (!initial && !loading) guard.check(items.length)
   }
 }
 async function init() {
-  await R.init()
-  setupWorld()
   const controls = species.map(([name, , color], id) => {
     const b = document.createElement('button')
     b.style.setProperty('--fruit', color)
@@ -477,8 +498,13 @@ async function init() {
     $('nav').append(b)
     return b
   })
+  $('#picker-toggle').removeAttribute('disabled')
+  loadLabel.textContent = 'Loading Apple & Onion…'
+  await R.init()
+  setupWorld()
   await Promise.all([toggle(0, controls[0], true), toggle(1, controls[1], true)])
   guard.check(items.length)
+  loadLabel.textContent = ''
   $('#loading').remove()
   const visibility = () => {
     guard.reset()
@@ -823,6 +849,7 @@ function tick(ms: number) {
 }
 init().catch((e) => {
   console.error(e)
+  loadLabel.textContent = 'Reload to retry'
   $('#status').textContent = 'Could not load the studio.'
 })
 
