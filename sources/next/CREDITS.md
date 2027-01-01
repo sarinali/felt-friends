@@ -29,3 +29,7 @@ paprika3D optimized the CC BY 4.0 models for the web. Names in parentheses are a
 - [Fig](https://sketchfab.com/3d-models/888de04c27a2480ea720f2a914e7052c) by businessyuen. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - [Zucchini](https://huggingface.co/datasets/nvidia/simready-assets/tree/main/food_produce_zucchini_a01) by NVIDIA. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - [Cucumber](https://huggingface.co/datasets/nvidia/simready-assets/tree/main/food_produce_cucumber_a01) by NVIDIA. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+### Web revisions
+
+The Blender files retain all 15 scan or source conversions. The viewer uses custom shapes for grapefruit, guava and pomelo. The other revisions adjust color or shape on lychee, nectarine, lettuce, Fresno chili, zucchini and cucumber. The script `refine_market.py` reads these six original conversions from `sources/market-base`.

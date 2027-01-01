@@ -7,7 +7,7 @@ from mathutils import Matrix
 from slices import center, cut
 from felting import rebuild, export
 
-sources = Path(__file__).resolve().parent/'sources'
+sources = Path(__file__).resolve().parents[2]/'sources'
 names = ['star-fruit','red-cherry-pair','fuzzy-kiwi-fruit']
 
 def fade(x):

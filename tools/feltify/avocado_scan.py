@@ -4,7 +4,7 @@ Run with .venv/bin/python avocado_scan.py. Existing embedded source works offlin
 import base64, hashlib, json, subprocess, sys
 from pathlib import Path
 
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parents[2]
 out = root/'sources'
 src = out/'avocado-scan.gltf'
 
@@ -81,5 +81,5 @@ def half(o, seed, voxel):
 
 felting.rebuild=half
 sys.argv=['feltify.py',str(src),'--density','.65','--output',str(out)]
-runpy.run_path(str(root/'feltify.py'),run_name='__main__')
+runpy.run_path(str(Path(__file__).resolve().parent/'feltify.py'),run_name='__main__')
 (out/'avocado-scan.felt').replace(out/'avocado-scan.bin')

@@ -2,7 +2,7 @@
 from pathlib import Path
 import subprocess, sys, tempfile
 
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parents[2]
 sources = root / 'sources'
 profiles = {
     'ginger': ('food_ginger_01/food_ginger_01_2k.gltf', (0,0,0)),
@@ -28,9 +28,9 @@ for slug in sys.argv[1:] or profiles:
     file, angles = profiles[slug]
     src = sources / 'next' / file
     if file.endswith('-raw.glb'):
-        subprocess.run(['node', str(root/'decode.mjs'), str(src.with_name(slug+'.glb'))], check=True)
+        subprocess.run(['node', str(Path(__file__).resolve().parent/'decode.mjs'), str(src.with_name(slug+'.glb'))], check=True)
     with tempfile.TemporaryDirectory(dir=sources) as tmp:
-        subprocess.run([sys.executable, str(root/'feltify.py'), str(src), '--scan',
+        subprocess.run([sys.executable, str(Path(__file__).resolve().parent/'feltify.py'), str(src), '--scan',
                         *(['--wrap'] if slug in ('cauliflower','lettuce') else []),
                         '--orient', *map(str, angles), '--density', '.85',
                         '--voxel-mm', '.61', '--output', tmp], check=True)

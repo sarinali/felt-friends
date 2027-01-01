@@ -8,7 +8,7 @@ import subprocess, sys
 from wool import grow
 from harvest import options
 
-root=Path(__file__).resolve().parent
+root=Path(__file__).resolve().parents[2]
 sources=root/'sources'
 name='green-pear'
 
@@ -87,7 +87,7 @@ def append_leaf(src,target,extra):
 
 if __name__=='__main__':
     with TemporaryDirectory() as tmp:
-        subprocess.run([sys.executable,str(root/'feltify.py'),str(sources/(name+'.glb')),
+        subprocess.run([sys.executable,str(Path(__file__).resolve().parent/'feltify.py'),str(sources/(name+'.glb')),
                         '--output',tmp,'--density','.55',*options[name]],check=True)
         bpy.ops.wm.open_mainfile(filepath=str(Path(tmp)/(name+'.blend')))
         append_leaf(Path(tmp)/(name+'.felt'),Path(tmp)/(name+'.bin'),leaf(bpy.data.objects[name]))

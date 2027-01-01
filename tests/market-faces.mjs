@@ -1,7 +1,7 @@
 globalThis.matchMedia=()=>({matches:false})
-import {market} from './market.js'
-import {face} from './faces.js'
-import {unpack} from './wool.js'
+import {market} from '../viewer/market.js'
+import {face} from '../viewer/faces.js'
+import {unpack} from '../viewer/wool.js'
 import {Mesh,DirectionalLight} from 'three'
 import {readFileSync} from 'node:fs'
 for(const [name,slug,,,placement] of market){

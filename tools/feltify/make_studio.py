@@ -2,7 +2,7 @@ from felting import rebuild, export
 import bpy, math, os, json
 from mathutils import Vector, Matrix
 from pathlib import Path
-base=Path(__file__).resolve().parent
+base=Path(__file__).resolve().parents[2]
 os.chdir(base)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc=bpy.context.scene

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {indexBodies,obstructed} from './proximity.js'
+import {indexBodies,obstructed} from '../viewer/proximity.js'
 function fruit(x,z){
  const p={x,y:.04,z}
  return {body:{translation:()=>p},near:[],height:.04,radius:.04}

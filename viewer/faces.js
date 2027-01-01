@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 const V=T.Vector3
 export function face(mesh,i,placement){
  const group=new T.Group()
@@ -11,7 +12,8 @@ export function face(mesh,i,placement){
  [.00093,-.008,0],[.00085,-.001,0],[.00085,-.001,0],[.00076,-.019,0]][i]
  function point(x,y,h){
   const origin=new V(x0+x*unit,y0+y*unit,.1)
-  const p=new T.Raycaster(origin,new V(0,0,-1)).intersectObject(mesh,false)[0].point
+  const p=new T.Raycaster(origin,new V(0,0,-1)).intersectObject(mesh,false)[0]?.point
+  if(!p)return null
   // Keep both eyes at the same depth over the uneven peel and grape clusters.
   if(i===6||i===10){
    const r=i===6?.047:.020
@@ -42,6 +44,37 @@ export function face(mesh,i,placement){
   segment.position.lerpVectors(a,b,.5)
   segment.quaternion.setFromUnitVectors(new V(0,1,0),b.clone().sub(a).normalize())
   parent.add(segment)
+ }
+ // Stitch three parallel marks into each cheek. Keep them fixed to the
+ // wool while the eyes glance around. Combine both cheeks in one draw.
+ const marks=[]
+ for(const side of [-1,1]){
+  for(const width of [1,.88,.76,.65]){
+   const strokes=[]
+   for(const j of [-1,0,1]){
+    const x=side*(12.4+(3.2+3.2*j)*width)
+    const y=-7.65+.32*j
+    const half=j===0?1.95:1.55
+    const lift=Math.max(1.85,.00155/unit)
+    const a=point(x-.68,y-half,lift),b=point(x+.68,y+half,lift)
+    if(!a||!b)break
+    strokes.push([a,b])
+   }
+   if(strokes.length!==3)continue
+   for(const [a,b] of strokes){
+    const stroke=new T.CapsuleGeometry(.92*unit,a.distanceTo(b),4,8)
+    const rotation=new T.Quaternion().setFromUnitVectors(new V(0,1,0),b.clone().sub(a).normalize())
+    stroke.applyQuaternion(rotation).translate(...a.lerp(b,.5).toArray())
+    marks.push(stroke)
+   }
+   break
+  }
+ }
+ if(marks.length){
+  const pink=new T.MeshStandardMaterial({color:0xff759c,emissive:0xf84979,emissiveIntensity:.32,roughness:.94})
+  const blush=new T.Mesh(mergeGeometries(marks),pink)
+  blush.name='blush'
+  group.add(blush)
  }
  const eyes=[-1,1].map(sign=>{
   const track=surfaceTrack(sign*12,0,.45)

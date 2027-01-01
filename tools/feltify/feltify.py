@@ -1,26 +1,32 @@
 """Feltify a static model into an editable Blender scene and a web asset."""
-import argparse,os,sys
+import argparse,os,sys,re
 from pathlib import Path
 import bpy
 from mathutils import Vector
 from felting import rebuild,export
 
-cli=argparse.ArgumentParser(description=__doc__)
+cli=argparse.ArgumentParser(prog="feltify",description=__doc__)
 cli.add_argument('--wool-tint',nargs=3,type=float,metavar=('R','G','B'))
 cli.add_argument('--wrap',action='store_true',help='Bridge open leaf surfaces before felting')
 cli.add_argument('--scan',action='store_true')
 cli.add_argument('--dragon-face',action='store_true')
 cli.add_argument('--orient',nargs=3,type=float,default=(0,0,0),metavar=('X','Y','Z'))
-cli.add_argument('input',type=Path)
-cli.add_argument('--output',type=Path)
+cli.add_argument('input',type=Path,help='GLB, glTF, OBJ, FBX, STL or PLY file')
+cli.add_argument('-o','--output',type=Path,help='Destination folder (default: <name> - felt beside the input)')
 cli.add_argument('--density',type=float,default=1)
 cli.add_argument('--seed',type=int,default=915)
 cli.add_argument('--voxel-mm',type=float,default=1.1)
 cli.add_argument('--color',help='Override the dye with a six-digit hex color')
 args=cli.parse_args()
 if not .6<=args.voxel_mm<=3 or not .1<=args.density<=2:cli.error('Voxel size must be 0.6 to 3 mm. Density must be 0.1 to 2.')
-src=args.input.expanduser().resolve(strict=True)
+src=args.input.expanduser().resolve()
+if not src.is_file():cli.error(f'File not found: {src}')
+if src.suffix.lower() not in {'.glb','.gltf','.obj','.stl','.ply','.fbx'}:
+ cli.error('Choose a GLB, glTF, OBJ, FBX, STL or PLY mesh.')
+if args.color is not None and not re.fullmatch(r'#?[0-9a-fA-F]{6}',args.color):
+ cli.error('Use six hex digits for --color, for example 65ad9d.')
 directory=args.output or src.parent/(src.stem+' - felt')
+directory=directory.expanduser().resolve()
 directory.mkdir(exist_ok=True,parents=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 ext=src.suffix.lower()
@@ -130,4 +136,5 @@ for area in bpy.context.screen.areas:
   area.spaces.active.region_3d.view_perspective='CAMERA'
   area.spaces.active.clip_start=.001
 bpy.ops.wm.save_as_mainfile(filepath=str(directory/(src.stem+'.blend')))
-print(directory)
+for suffix in ('.blend','.felt'):
+ print(directory/(src.stem+suffix))

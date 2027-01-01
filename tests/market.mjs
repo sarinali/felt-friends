@@ -1,5 +1,5 @@
 import {chromium} from 'playwright'
-import {market} from './market.js'
+import {market} from '../viewer/market.js'
 import assert from 'node:assert/strict'
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
 try{

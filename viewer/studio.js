@@ -18,6 +18,58 @@ renderer.shadowMap.type=T.PCFShadowMap
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(26,1,.012,20)
 scene.background=new T.Color(0xf7f6f4)
 const items=[]
+let paused=false,editing=null
+const pause=$('#pause')
+pause.onclick=()=>{
+ paused=!paused
+ pause.setAttribute('aria-pressed',String(paused))
+ pause.title=paused?'Resume movement':'Pause movement'
+ dirty=true
+}
+function setName(o,name){
+ o.tag?.remove()
+ o.tag=null
+ if(!name)return
+ const tag=document.createElement('span')
+ tag.className='tag'
+ tag.textContent=name
+ document.body.append(tag)
+ o.tag=tag
+}
+function placeTag(o,tag){
+ const box=o.mesh.geometry.boundingBox.clone().applyMatrix4(o.mesh.matrixWorld)
+ const top=box.getCenter(new V())
+ top.y=box.max.y
+ top.project(cam)
+ tag.hidden=Math.abs(top.z)>1
+ tag.style.left=(1+top.x)*innerWidth/2+'px'
+ tag.style.top=Math.max(40,(1-top.y)*innerHeight/2-8)+'px'
+}
+function editName(o){
+ const input=document.createElement('input')
+ input.className='tag'
+ input.placeholder='Name'
+ input.maxLength=20
+ input.setAttribute('aria-label','Name for '+species[o.id][0])
+ input.value=o.tag?.textContent||''
+ if(o.tag)o.tag.hidden=true
+ editing={item:o,input}
+ document.body.append(input)
+ placeTag(o,input)
+ input.select()
+ input.onkeydown=e=>{
+  if(e.key==='Escape')input.value=o.tag?.textContent||''
+  if(!e.isComposing&&['Enter','Escape'].includes(e.key))input.blur()
+ }
+ input.onblur=()=>{
+  const name=input.value.trim()
+  input.remove()
+  editing=null
+  setName(o,name)
+  try{localStorage.setItem('felt.name.'+species[o.id][1],name)}catch{}
+  dirty=true
+ }
+}
 let focusItem=null,dirty=true
 const halfRoom=.415
 let yaw=0,tilt=.155,zoom=1,maxZoom=1.8,drag
@@ -116,6 +168,7 @@ async function character(id){
  const item={id,size,fullCount:fibers.geometry.instanceCount,near:[],radius:Math.max(size.x,size.z)*.5,mesh,shadow,fibers,height,animate:face(mesh,id,species[id][4])}
  mesh.scale.setScalar(build);mesh.matrixAutoUpdate=false
 
+ try{setName(item,localStorage.getItem("felt.name."+file))}catch{}
  return item
 }
 // Sample the wool surface once at load time. Include the lowest point
@@ -164,7 +217,7 @@ function arrange(){
   body.setBodyType(R.RigidBodyType.KinematicPositionBased,true)
   body.setTranslation(mesh.position,true);body.setRotation(mesh.quaternion,true)
   body.setNextKinematicTranslation(mesh.position);body.setNextKinematicRotation(mesh.quaternion)
-  Object.assign(o,{walk:walker(mesh,id,species[id][5]),compression:0,speed:0,vy:0,retreat:null,joyUntil:0,hurtUntil:0,dropped:false})
+  Object.assign(o,{ready:false,walk:walker(mesh,id,species[id][5]),compression:0,speed:0,vy:0,retreat:null,joyUntil:0,hurtUntil:0,dropped:false})
  })
  camera()
 }
@@ -181,6 +234,8 @@ const guard=new FrameGuard(g=>{
 })
 $('#retest').onclick=()=>guard.check(items.length)
 function release(o){
+ if(editing?.item===o)editing.input.blur()
+ o.tag?.remove()
  const geometries=new Set(),materials=new Set()
  for(const root of [o.mesh,o.shadow])root.traverse(node=>{
   if(node.isInstancedMesh){node.dispose();return}
@@ -243,6 +298,7 @@ canvas.ondblclick=e=>{
 
  cast(e)
  const hit=caster.intersectObjects(items.map(o=>o.mesh),false)[0]
+ if(hit&&!e.shiftKey)return editName(items.find(o=>o.mesh===hit.object))
  focusItem=hit?.object===focusItem?null:hit?.object||null
  zoom=focusItem?.45:1
  tilt=focusItem?.155:[0,.25,.52,.7,.76,.82,.86,.89,.92][layout().rows]
@@ -257,7 +313,7 @@ canvas.onpointerdown=e=>{
  const hit=caster.intersectObjects(items.map(o=>o.mesh),false)[0]
  const item=items.find(o=>o.mesh===hit?.object)
  drag={travel:0,x:e.clientX,y:e.clientY,item,turn:e.shiftKey}
- if(!item)return
+ if(!item||paused)return
  const {body,mesh}=item
  body.setBodyType(R.RigidBodyType.KinematicPositionBased,true)
  drag.startY=mesh.position.y;drag.dist=hit.distance;drag.offset=mesh.position.clone().sub(hit.point)
@@ -268,6 +324,7 @@ function move(e){
  drag.travel+=Math.hypot(dx,dy)
  if(!drag.item){yaw-=dx*.007;tilt=T.MathUtils.clamp(tilt+dy*.006,.07,1.42);camera();return}
  const {body,mesh}=drag.item
+ if(paused)return
  if(drag.turn){
  mesh.rotateOnWorldAxis(new V(0,1,0),dx*.014)
  mesh.rotateOnWorldAxis(new V(1,0,0).applyQuaternion(cam.quaternion),dy*.014)
@@ -292,6 +349,7 @@ canvas.onpointerup=()=>{
  }
 }
 canvas.onlostpointercapture=()=>{
+ if(paused){drag=null;return}
  if(drag?.item){
  drag.item.dropped=!drag.turn&&drag.item.mesh.position.y>drag.startY+.003
  const b=drag.item.body
@@ -359,14 +417,16 @@ let last=0,acc=0,wasMoving=true
 function tick(ms){
  if(!guard.checking&&!dirty&&!drag&&!wasMoving&&ms-last<40)return
  let moving=!!drag
- const dt=Math.min(.05,Math.max(0,ms-last)/1000);acc+=dt;last=ms
+ const dt=Math.min(.05,Math.max(0,ms-last)/1000);const frozen=paused||editing!==null;if(!frozen)acc+=dt;last=ms
  if(!moving&&!wasMoving&&!dirty&&items.every(o=>o.body.isKinematic()&&!o.retreat))acc=0
  while(acc>=world.timestep){for(const o of items)o.vy=Math.min(o.vy,o.body.linvel().y);world.step();bumps(ms);acc-=world.timestep}
  for(const {body,mesh} of items){mesh.position.copy(body.translation());mesh.quaternion.copy(body.rotation())}
  items.forEach(({mesh,shadow},i)=>{
- soften(items[i],dt,ms)
+ const update=!frozen||!items[i].ready
+ if(update)soften(items[i],dt,ms)
  const expression=items[i].animate?.(ms,drag?.item===items[i] && !drag.turn && mesh.position.y>drag.startY+.003,ms<items[i].hurtUntil,items[i].joyUntil)
- const motion=items[i].walk?.(items[i],items,dt,drag,focusItem)
+ const motion=update&&items[i].walk?.(items[i],items,frozen?0:dt,drag,focusItem)
+ items[i].ready=true
  if(expression||motion||Math.abs(items[i].compression)>.0001)moving=true
  const p=mesh.position,h=Math.max(0,p.y-items[i].height)
  shadow.position.set(p.x,.0002,p.z)
@@ -378,6 +438,10 @@ function tick(ms){
  if(draw){
   if(focusItem&&!drag)camera()
   renderer.render(scene,cam)
+  for(const o of items){
+   const tag=editing?.item===o?editing.input:o.tag
+   if(tag)placeTag(o,tag)
+  }
   dirty=false
  }
  wasMoving=moving

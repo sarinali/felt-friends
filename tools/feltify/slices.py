@@ -8,7 +8,7 @@ from felting import rebuild, export, colors_for
 from mathutils.bvhtree import BVHTree
 from mathutils.interpolate import poly_3d_calc
 
-sources = Path(__file__).resolve().parent/'sources'
+sources = Path(__file__).resolve().parents[2]/'sources'
 names = ['watermelon-slice', 'cantaloupe-half', 'honeydew-melon', 'papaya-half']
 
 def center(mesh):

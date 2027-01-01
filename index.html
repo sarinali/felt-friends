@@ -58,10 +58,20 @@ nav button[aria-busy=true]::after{content:"…"}
 nav:not([hidden]){max-height:min(65dvh,calc(100dvh - 155px))}
 @media(max-width:400px){nav button{gap:6px;font-size:12px;padding:0 9px}}
 @media(prefers-reduced-motion:reduce){button,#picker-toggle svg{transition:none}}
+#pause,.tag{position:fixed;background:#231c18ed;color:#fff3e2;border:1px solid #fff4df36;box-shadow:0 3px 12px #0003;border-radius:20px}
+#pause{top:12px;left:14px;width:36px;height:36px;justify-content:center;z-index:3}
+#pause:hover{background:#49392e}
+#pause[aria-pressed=true] path{d:path("M5 2L15 8L5 14Z")}
+.tag{pointer-events:none;transform:translate(-50%,-100%);font:600 14px system-ui;text-align:center;padding:4px 11px;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+input.tag{pointer-events:auto;width:135px;outline:2px solid #ffd590;z-index:4;font-size:16px}
+#picker{z-index:1}
 </style>
 </head>
 <body>
-<canvas aria-label="Felt friends. Drag to lift, shift-drag to turn, double-click to inspect."></canvas>
+<canvas aria-label="Felt friends. Drag to lift, shift-drag to turn, double-click to name, shift-double-click to inspect."></canvas>
+<button id="pause" aria-label="Pause movement" title="Pause movement" aria-pressed="false">
+ <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>
+</button>
 <div id="status" role="status"></div>
 <div id="notice"><span id="meter" role="status"></span><button hidden id="retest">Retest</button></div>
 <div id="picker">
@@ -109,7 +119,7 @@ nav:not([hidden]){max-height:min(65dvh,calc(100dvh - 155px))}
  new MutationObserver(update).observe(list,{childList:true,subtree:true,attributeFilter:['aria-pressed']})
 }
 </script>
-<script type="module" src="/studio.js"></script>
+<script type="module" src="/viewer/studio.js"></script>
 <aside id="credit" hidden style="position:fixed;top:8px;right:10px;color:white;background:#211b18ed;padding:8px 12px;border-radius:10px;font:12px/1.5 system-ui;max-width:80vw;max-height:18dvh;overflow:auto"></aside>
 </body>
 </html>

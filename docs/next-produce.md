@@ -1,6 +1,6 @@
 # Produce sources for Felt Friends
 
-All 18 models are in the Produce selector. See [credits and modifications](sources/next/CREDITS.md).
+All 18 models are in the Produce selector. See [credits and modifications](../sources/next/CREDITS.md).
 
 ## Five Poly Haven models
 

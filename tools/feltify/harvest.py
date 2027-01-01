@@ -2,7 +2,7 @@
 from pathlib import Path
 import subprocess, sys, tempfile
 
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parents[2]
 sources = root / 'sources'
 slugs = ('green-pear','purple-plum','purple-mangosteen','orange-persimmon','star-fruit',
          'red-cherry-pair','fuzzy-kiwi-fruit','ripe-blackberry','spiky-durian','red-raspberry')
@@ -45,7 +45,7 @@ def smooth(n,folder):
 
 def convert(n):
     with tempfile.TemporaryDirectory() as folder:
-        cmd=[sys.executable,str(root/'feltify.py'),str(sources/(n+'.glb')),'--density','.55','--output',folder,*options.get(n,[])]
+        cmd=[sys.executable,str(Path(__file__).resolve().parent/'feltify.py'),str(sources/(n+'.glb')),'--density','.55','--output',folder,*options.get(n,[])]
         subprocess.run(cmd,check=True)
         folder=Path(folder)
         if n in patches:smooth(n,folder)

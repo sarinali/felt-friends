@@ -3,7 +3,7 @@ from pathlib import Path
 import sys, bpy, numpy as np
 from numpy import sin,cos,pi,exp
 from wool import grow
-root=Path(__file__).parent/'sources'
+root=Path(__file__).resolve().parents[2]/'sources'
 original=root/'market-base'
 original.mkdir(exist_ok=True)
 def read(name):

@@ -1,16 +1,16 @@
-import {insetJoint} from "./joints.js"
+import {insetJoint} from "../viewer/joints.js"
 import assert from "node:assert/strict"
 import * as T from 'three'
 import {readFileSync} from 'node:fs'
-import {savory} from './savory.js'
-import {harvest} from './harvest.js'
-import {market} from './market.js'
+import {savory} from '../viewer/savory.js'
+import {harvest} from '../viewer/harvest.js'
+import {market} from '../viewer/market.js'
 globalThis.matchMedia=()=>({matches:false})
-const {joints}=await import('./walk.js')
-const source=readFileSync(new URL('./studio.js',import.meta.url),'utf8')
+const {joints}=await import('../viewer/walk.js')
+const source=readFileSync(new URL('../viewer/studio.js',import.meta.url),'utf8')
 const catalog=[...source.split('const species=[')[1].split('...savory')[0].matchAll(/\['([^']+)','([^']+)','([^']+)',([.\d]+)/g)].map(m=>m.slice(1)).concat(savory,harvest,market)
 for(const [id,[name,file,,scale,,placement]] of catalog.entries()){
- const data=readFileSync(new URL('./sources/'+file+'.bin',import.meta.url))
+ const data=readFileSync(new URL('../sources/'+file+'.bin',import.meta.url))
  const n=data.readUInt32LE(4),f=data.readUInt32LE(8)
  const g=new T.BufferGeometry()
  g.setAttribute('position',new T.BufferAttribute(new Float32Array(data.buffer,data.byteOffset+16,n*3),3))

@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+python="$root/.venv/bin/python"
+if [ ! -x "$python" ]; then
+  if ! command -v uv >/dev/null; then
+    echo 'Install uv from https://docs.astral.sh/uv/ and try again.' >&2
+    exit 1
+  fi
+  uv venv --python 3.13 "$root/.venv"
+fi
+if [ ! -d "$root/.venv/lib/python3.13/site-packages/bpy" ]; then
+  uv pip install --python "$python" bpy==5.3.1 numpy pillow
+fi
+exec "$python" "$root/tools/feltify/feltify.py" "$@"

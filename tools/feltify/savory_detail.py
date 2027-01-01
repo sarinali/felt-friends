@@ -5,7 +5,7 @@ import subprocess,sys,tempfile
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 
-base=Path(__file__).resolve().parent
+base=Path(__file__).resolve().parents[2]
 sources=base/'sources'
 profiles={
  'green-broccoli-head':((0,0,0),(1.10,1.04,.97)),
@@ -44,7 +44,7 @@ if __name__=='__main__' and '--one' in sys.argv:
     felting.rebuild=finish
     src=sources/(slug+'-detail.glb')
     sys.argv=['feltify.py',str(src),'--density','.85','--orient',*map(str,angles),'--wool-tint',*map(str,tint),'--scan','--voxel-mm','.61','--output',tmp]
-    runpy.run_path(str(base/'feltify.py'),run_name='__main__')
+    runpy.run_path(str(Path(__file__).resolve().parent/'feltify.py'),run_name='__main__')
 elif __name__=='__main__':
     selected=[slug for slug in profiles if slug in sys.argv] or profiles
     with ThreadPoolExecutor(2) as pool:list(pool.map(build,selected))

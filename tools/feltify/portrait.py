@@ -1,7 +1,7 @@
 import bpy, os,math
 from mathutils import Vector
 from pathlib import Path
-root=Path(__file__).resolve().parent
+root=Path(__file__).resolve().parents[2]
 bpy.ops.wm.open_mainfile(filepath=str(root/'Softbox.blend'))
 s=bpy.context.scene;s.frame_set(1);cam=s.camera
 def aim(o,p):

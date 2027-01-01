@@ -3,7 +3,7 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import subprocess,sys,tempfile,struct
 
-base=Path(__file__).resolve().parent
+base=Path(__file__).resolve().parents[2]
 sources=base/'sources'
 models={
  'red-radish':(0,0,0),
@@ -27,7 +27,7 @@ def build(slug):
         src.write_bytes(data)
     if '--download' in sys.argv:return
     with tempfile.TemporaryDirectory(dir=sources) as tmp:
-        subprocess.run([sys.executable,str(base/'feltify.py'),str(src),'--density','.55','--orient',*map(str,models[slug]),'--output',tmp],check=True)
+        subprocess.run([sys.executable,str(Path(__file__).resolve().parent/'feltify.py'),str(src),'--density','.55','--orient',*map(str,models[slug]),'--output',tmp],check=True)
         (Path(tmp)/(slug+'.felt')).replace(sources/(slug+'.bin'))
         (Path(tmp)/(slug+'.blend')).replace(sources/(slug+'.blend'))
 
