@@ -1,0 +1,9 @@
+# Detailed vegetable credits
+
+These models use the [Creative Commons Attribution 4.0 license](https://creativecommons.org/licenses/by/4.0/). The felt versions use decoded geometry, new orientation, remeshing, dye adjustments and wool fibers. The pale eggplant has violet dye.
+
+- "Broccoli (3d Scan)" by E.Uralsky (https://sketchfab.com/3d-models/0acdfc046a5149cc890c992da89b48c0) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Optimized for the web by paprika3D. [Optimized source](https://pub-da56e9d607b24519a815698ff4e9020f.r2.dev/glb/0acdfc046a5149cc890c992da89b48c0.glb).
+- "food_produce_eggplant_d01" by NVIDIA (https://huggingface.co/datasets/nvidia/simready-assets/tree/main/food_produce_eggplant_d01) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Converted to glTF and optimized for the web by paprika3D. [Optimized source](https://pub-da56e9d607b24519a815698ff4e9020f.r2.dev/glb/simready-food_produce_eggplant_d01.glb).
+- "Bell pepper photogrammetry" by Olof Ljunggren (https://sketchfab.com/3d-models/afef7c13d5ef4f6c9d99c46f965ebf14) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Optimized for the web by paprika3D. [Optimized source](https://pub-da56e9d607b24519a815698ff4e9020f.r2.dev/glb/afef7c13d5ef4f6c9d99c46f965ebf14.glb).
+- "Garlic" by Reductio (https://sketchfab.com/3d-models/10dc2660dcdb482a88b46d3ca72d50c3) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Optimized for the web by paprika3D. [Optimized source](https://pub-da56e9d607b24519a815698ff4e9020f.r2.dev/glb/10dc2660dcdb482a88b46d3ca72d50c3.glb).
+- "Peeled Corn Mesh" by eora 3D (https://sketchfab.com/3d-models/6ae3b4f8864e4174baacb350231c054f) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Optimized for the web by paprika3D. [Optimized source](https://pub-da56e9d607b24519a815698ff4e9020f.r2.dev/glb/6ae3b4f8864e4174baacb350231c054f.glb).
