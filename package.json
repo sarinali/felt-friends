@@ -6,13 +6,17 @@
     "start": "node serve.mjs",
     "build": "npm run typecheck && npm run lint && vite build",
     "test": "node --test tests/*.test.mjs",
-    "verify": "npm run build && npm test && node --test tests/feltify.integration.mjs && prettier --check viewer/*.ts",
+    "verify": "npm run build && npm test && node --test tests/feltify.integration.mjs && prettier --check viewer/*.ts && npm run test:release && npm run release:check",
     "models": "node tests/models.test.mjs --write",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write viewer/*.ts",
     "lint": "oxlint -D typescript/no-explicit-any -D typescript/ban-ts-comment --deny-warnings viewer",
     "test:faces": "node tests/blush.mjs",
-    "test:browser": "node tests/model-editor.mjs && node tests/credits.mjs"
+    "test:browser": "node tests/model-editor.mjs && node tests/credits.mjs",
+    "release:build": "python3 tools/release.py build",
+    "release:check": "python3 tools/release.py check",
+    "release:verify": "python3 tools/release.py check --local",
+    "test:release": "python3 -m unittest discover -s tests -p test_release.py"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "0.21.0",

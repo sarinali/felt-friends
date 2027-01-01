@@ -1,0 +1,921 @@
+{
+  "version": "1.0.0-rc.1",
+  "characters": [
+    {
+      "name": "Apple",
+      "slug": "wool0",
+      "color": "#ef7761",
+      "scale": 0.88
+    },
+    {
+      "name": "Onion",
+      "slug": "wool1",
+      "color": "#dca274",
+      "scale": 0.93
+    },
+    {
+      "name": "Lemon",
+      "slug": "lemon",
+      "color": "#ffda58",
+      "scale": 0.76
+    },
+    {
+      "name": "Banana",
+      "slug": "banana",
+      "color": "#ffe599",
+      "scale": 1.18
+    },
+    {
+      "name": "Dragon fruit",
+      "slug": "dragon",
+      "color": "#f779ab",
+      "scale": 1.08
+    },
+    {
+      "name": "Mango",
+      "slug": "ripe-mango",
+      "color": "#f69342",
+      "scale": 0.98
+    },
+    {
+      "name": "Orange slice",
+      "slug": "orange-slice",
+      "color": "#ff921c",
+      "scale": 0.9,
+      "face": [
+        0.00078,
+        -0.007,
+        0
+      ],
+      "anchors": [
+        44,
+        -8,
+        10
+      ]
+    },
+    {
+      "name": "Strawberry",
+      "slug": "berry3",
+      "color": "#ff4958",
+      "scale": 0.54
+    },
+    {
+      "name": "Avocado",
+      "slug": "avocado-scan",
+      "color": "#83ac51",
+      "scale": 1
+    },
+    {
+      "name": "Peach",
+      "slug": "ripe-peach",
+      "color": "#ff9a88",
+      "scale": 0.82
+    },
+    {
+      "name": "Grapes",
+      "slug": "grapes1",
+      "color": "#ad8ad7",
+      "scale": 1.1
+    },
+    {
+      "name": "Pineapple",
+      "slug": "pineapple1",
+      "color": "#edb63f",
+      "scale": 1.73
+    },
+    {
+      "name": "Coconut",
+      "slug": "coconut0",
+      "color": "#ab7553",
+      "scale": 1.1
+    },
+    {
+      "name": "Watermelon",
+      "slug": "watermelon-slice",
+      "color": "#ff6a68",
+      "scale": 1.33
+    },
+    {
+      "name": "Cantaloupe",
+      "slug": "cantaloupe-half",
+      "color": "#ffa35c",
+      "scale": 1.28
+    },
+    {
+      "name": "Honeydew",
+      "slug": "honeydew-melon",
+      "color": "#b9db8a",
+      "scale": 1.28
+    },
+    {
+      "name": "Papaya",
+      "slug": "papaya-half",
+      "color": "#ff843d",
+      "scale": 1.28
+    },
+    {
+      "name": "Radish",
+      "slug": "red-radish",
+      "color": "#fa527b",
+      "scale": 0.78,
+      "face": [
+        0.00078,
+        0.006,
+        0
+      ],
+      "anchors": [
+        27,
+        -3,
+        13
+      ]
+    },
+    {
+      "name": "Broccoli",
+      "slug": "green-broccoli-head",
+      "color": "#62ad55",
+      "scale": 1.1,
+      "face": [
+        0.00058,
+        -0.026,
+        0
+      ],
+      "anchors": [
+        11,
+        -34,
+        1
+      ]
+    },
+    {
+      "name": "Eggplant",
+      "slug": "purple-eggplant",
+      "color": "#90548e",
+      "scale": 1.23,
+      "face": [
+        0.00072,
+        -0.018,
+        0
+      ],
+      "anchors": [
+        19,
+        -25,
+        10
+      ]
+    },
+    {
+      "name": "Carrot",
+      "slug": "fresh-orange-carrot",
+      "color": "#f68c39",
+      "scale": 1.25,
+      "face": [
+        0.00051,
+        0.013,
+        0
+      ],
+      "anchors": [
+        11,
+        5,
+        4
+      ]
+    },
+    {
+      "name": "Tomato",
+      "slug": "ripe-red-tomato",
+      "color": "#f55b43",
+      "scale": 0.8,
+      "face": [
+        0.00098,
+        -0.003,
+        0
+      ],
+      "anchors": [
+        46,
+        -12,
+        25
+      ]
+    },
+    {
+      "name": "Bell pepper",
+      "slug": "red-bell-pepper",
+      "color": "#da4939",
+      "scale": 0.96,
+      "face": [
+        0.00088,
+        -0.002,
+        0
+      ],
+      "anchors": [
+        33,
+        -11,
+        17
+      ]
+    },
+    {
+      "name": "Garlic",
+      "slug": "white-garlic-bulb",
+      "color": "#eadbd3",
+      "scale": 0.61,
+      "face": [
+        0.00094,
+        -0.011,
+        0
+      ],
+      "anchors": [
+        45,
+        -19,
+        21
+      ]
+    },
+    {
+      "name": "Corn",
+      "slug": "corn-on-the-cob",
+      "color": "#ffd251",
+      "scale": 1.32,
+      "face": [
+        0.00062,
+        -0.004,
+        0
+      ],
+      "anchors": [
+        18,
+        -23,
+        4
+      ]
+    },
+    {
+      "name": "Pear",
+      "slug": "green-pear",
+      "color": "#bbd253",
+      "scale": 0.96,
+      "face": [
+        0.00086,
+        -0.016,
+        0
+      ],
+      "anchors": [
+        31,
+        -23,
+        18
+      ]
+    },
+    {
+      "name": "Plum",
+      "slug": "purple-plum",
+      "color": "#917fc4",
+      "scale": 0.61,
+      "face": [
+        0.00092,
+        -0.004,
+        0
+      ],
+      "anchors": [
+        43,
+        -13,
+        19
+      ]
+    },
+    {
+      "name": "Mangosteen",
+      "slug": "purple-mangosteen",
+      "color": "#853d6d",
+      "scale": 0.75,
+      "face": [
+        0.00098,
+        -0.009,
+        0
+      ],
+      "anchors": [
+        42,
+        -18,
+        24
+      ]
+    },
+    {
+      "name": "Persimmon",
+      "slug": "orange-persimmon",
+      "color": "#fa813e",
+      "scale": 0.8,
+      "face": [
+        0.001,
+        0.001,
+        0
+      ],
+      "anchors": [
+        46,
+        -9,
+        25
+      ]
+    },
+    {
+      "name": "Star fruit",
+      "slug": "star-fruit",
+      "color": "#f3d147",
+      "scale": 0.86,
+      "face": [
+        0.00082,
+        -0.004,
+        0
+      ],
+      "anchors": [
+        29,
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "Cherry",
+      "slug": "red-cherry-pair",
+      "color": "#dc4b65",
+      "scale": 0.65,
+      "face": [
+        0.00074,
+        -0.024,
+        0
+      ],
+      "anchors": [
+        27,
+        -32,
+        14
+      ]
+    },
+    {
+      "name": "Kiwi",
+      "slug": "fuzzy-kiwi-fruit",
+      "color": "#b98949",
+      "scale": 0.7,
+      "face": [
+        0.00095,
+        0.002,
+        0
+      ],
+      "anchors": [
+        46,
+        -7,
+        10
+      ]
+    },
+    {
+      "name": "Blackberry",
+      "slug": "ripe-blackberry",
+      "color": "#70518d",
+      "scale": 0.48,
+      "face": [
+        0.00077,
+        -0.006,
+        0
+      ],
+      "anchors": [
+        35,
+        -14,
+        16
+      ]
+    },
+    {
+      "name": "Durian",
+      "slug": "spiky-durian",
+      "color": "#a7af59",
+      "scale": 1.45,
+      "face": [
+        0.00072,
+        -0.012,
+        0
+      ],
+      "anchors": [
+        25,
+        -19,
+        12
+      ]
+    },
+    {
+      "name": "Raspberry",
+      "slug": "red-raspberry",
+      "color": "#f55473",
+      "scale": 0.48,
+      "face": [
+        0.0008,
+        -0.003,
+        0
+      ],
+      "anchors": [
+        39,
+        -11,
+        18
+      ]
+    },
+    {
+      "name": "Ginger",
+      "slug": "ginger",
+      "color": "#ce985f",
+      "scale": 0.85,
+      "face": [
+        0.00063,
+        -0.006,
+        -0.004
+      ],
+      "anchors": [
+        14,
+        -10,
+        4,
+        5
+      ]
+    },
+    {
+      "name": "Pomegranate",
+      "slug": "pomegranate",
+      "color": "#ce4851",
+      "scale": 0.93,
+      "face": [
+        0.00097,
+        0,
+        0
+      ],
+      "anchors": [
+        50,
+        -8,
+        21
+      ]
+    },
+    {
+      "name": "Savoy cabbage",
+      "slug": "savoy-cabbage",
+      "color": "#8fb553",
+      "scale": 1.26,
+      "face": [
+        0.001,
+        0,
+        0
+      ],
+      "anchors": [
+        50,
+        -8,
+        21
+      ]
+    },
+    {
+      "name": "Grapefruit slice",
+      "slug": "grapefruit-slice",
+      "color": "#ff9375",
+      "scale": 0.98,
+      "face": [
+        0.00079,
+        -0.007,
+        0
+      ],
+      "anchors": [
+        44,
+        -8,
+        10
+      ]
+    },
+    {
+      "name": "Lime",
+      "slug": "lime",
+      "color": "#b4cd37",
+      "scale": 0.7,
+      "face": [
+        0.0009,
+        0,
+        0
+      ],
+      "anchors": [
+        40,
+        -9,
+        17
+      ]
+    },
+    {
+      "name": "Lychee",
+      "slug": "lychee",
+      "color": "#ee7d86",
+      "scale": 0.48,
+      "face": [
+        0.00092,
+        0.005,
+        0
+      ],
+      "anchors": [
+        41,
+        -9,
+        18
+      ]
+    },
+    {
+      "name": "Sweet potato",
+      "slug": "sweet-potato",
+      "color": "#ba7459",
+      "scale": 1.08,
+      "face": [
+        0.00078,
+        0,
+        0
+      ],
+      "anchors": [
+        29,
+        -9,
+        12,
+        8
+      ]
+    },
+    {
+      "name": "Cauliflower",
+      "slug": "cauliflower",
+      "color": "#ede5ad",
+      "scale": 1.2,
+      "face": [
+        0.00083,
+        0.004,
+        0.003
+      ],
+      "anchors": [
+        48,
+        -9,
+        15
+      ]
+    },
+    {
+      "name": "Fresno chili",
+      "slug": "fresno-chili",
+      "color": "#e7492b",
+      "scale": 1.05,
+      "face": [
+        0.00059,
+        0.002,
+        0
+      ],
+      "anchors": [
+        29,
+        -6,
+        5,
+        9
+      ]
+    },
+    {
+      "name": "Beetroot",
+      "slug": "beetroot",
+      "color": "#ed7794",
+      "scale": 0.82,
+      "face": [
+        0.00095,
+        0.003,
+        0
+      ],
+      "anchors": [
+        48,
+        -8,
+        15
+      ]
+    },
+    {
+      "name": "Lettuce",
+      "slug": "lettuce",
+      "color": "#86ad4c",
+      "scale": 1.13,
+      "face": [
+        0.00085,
+        0.011,
+        0
+      ],
+      "anchors": [
+        37,
+        -9,
+        16
+      ]
+    },
+    {
+      "name": "Mushroom",
+      "slug": "mushroom",
+      "color": "#ccb693",
+      "scale": 0.71,
+      "face": [
+        0.00085,
+        0.019,
+        0
+      ],
+      "anchors": [
+        43,
+        9,
+        19,
+        7
+      ]
+    },
+    {
+      "name": "Guava",
+      "slug": "guava",
+      "color": "#b6b34b",
+      "scale": 0.82,
+      "face": [
+        0.00076,
+        -0.007,
+        0
+      ],
+      "anchors": [
+        40,
+        -8,
+        10
+      ]
+    },
+    {
+      "name": "Nectarine",
+      "slug": "nectarine",
+      "color": "#f58b41",
+      "scale": 0.81,
+      "face": [
+        0.00097,
+        0,
+        0
+      ],
+      "anchors": [
+        49,
+        -8,
+        20
+      ]
+    },
+    {
+      "name": "Pomelo",
+      "slug": "pomelo",
+      "color": "#ffc155",
+      "scale": 1.13,
+      "face": [
+        0.001,
+        -0.005,
+        0
+      ],
+      "anchors": [
+        52,
+        -8,
+        22
+      ]
+    },
+    {
+      "name": "Fig",
+      "slug": "fig",
+      "color": "#943960",
+      "scale": 0.64,
+      "face": [
+        0.00085,
+        -0.014,
+        0
+      ],
+      "anchors": [
+        39,
+        -19,
+        9
+      ]
+    },
+    {
+      "name": "Zucchini",
+      "slug": "zucchini",
+      "color": "#608034",
+      "scale": 1.32,
+      "face": [
+        0.00052,
+        -0.016,
+        0
+      ],
+      "anchors": [
+        12,
+        -22,
+        4,
+        5
+      ]
+    },
+    {
+      "name": "Cucumber",
+      "slug": "cucumber",
+      "color": "#91ac54",
+      "scale": 1.27,
+      "face": [
+        0.00062,
+        0.003,
+        -0.006
+      ],
+      "anchors": [
+        39,
+        -4,
+        4,
+        15
+      ]
+    },
+    {
+      "name": "Pumpkin",
+      "slug": "large-orange-pumpkin",
+      "color": "#ef8123",
+      "scale": 1.32,
+      "face": [
+        0.001,
+        -0.011,
+        0
+      ],
+      "anchors": [
+        51,
+        -16,
+        23
+      ]
+    },
+    {
+      "name": "Artichoke",
+      "slug": "globe-artichoke",
+      "color": "#91a960",
+      "scale": 1.04,
+      "face": [
+        0.00089,
+        0.009,
+        0
+      ],
+      "anchors": [
+        11,
+        -31,
+        2
+      ]
+    },
+    {
+      "name": "Butternut squash",
+      "slug": "butternut-squash",
+      "color": "#eab066",
+      "scale": 1.42,
+      "face": [
+        0.00076,
+        -0.022,
+        0
+      ],
+      "anchors": [
+        25,
+        -24,
+        11
+      ]
+    },
+    {
+      "name": "Turnip",
+      "slug": "white-turnip",
+      "color": "#be76b5",
+      "scale": 0.96,
+      "face": [
+        0.0008,
+        0.001,
+        0
+      ],
+      "anchors": [
+        28,
+        -6,
+        13
+      ]
+    },
+    {
+      "name": "Passion fruit",
+      "slug": "passion-fruit",
+      "color": "#864669",
+      "scale": 0.72,
+      "face": [
+        0.00097,
+        0,
+        0
+      ],
+      "anchors": [
+        51,
+        -8,
+        19
+      ]
+    }
+  ],
+  "inputs": {
+    "package-lock.json": "f5d505274615ad4548ad7c021db7a0762ab968e8acabc49cfb9257772c166987",
+    "CREDITS.md": "f767e77dad2941da00434ce89ee0ee306bd1a40fa2610ac89a6b00b5ac72e64d",
+    "viewer/produce-credits.json": "3815bcda35a82e06d61493da3f166f2a2c05ae90114b21f7c560434742504714",
+    "docs/install-library.md": "cfbde308d88fa1de2aefc2b700936e946b0763dd1aa1b3398966b21be83ae080",
+    "viewer/catalog.ts": "aa384808c3a95e6b3090e07d7ac5fdf77cac3978634d3a699aa09a9bdd674c37",
+    "viewer/market.ts": "15278462a4bc46d4fd72044e9a996994754d8dd42ce21adbe03e01e44463f25d",
+    "viewer/savory.ts": "c2b2b7698a71a3711b3fd6644def3f7b54d1100b806b6a7e8148b09a84e1ab69",
+    "viewer/harvest.ts": "f261a963472c45518d51302488a8ca5c537ae98fe05894906346384d9fd2ff26",
+    "viewer/faces.ts": "4479e7385f0338f099157f9b9b84c71875ada0d2f4bcb039742d0fcb2df9fc34",
+    "viewer/joints.ts": "05051f73cad67443d5169cc76f9629e650da8acf5496f417b1693890dca995f0",
+    "viewer/walk.ts": "825c016754281b04671684155bb75362c14d7f012587e5682aa41c4756bb8db4",
+    "viewer/wool.ts": "6e4147012a6049779aa56bff80521bee7a548eb768849e253b44b62813bb887a",
+    "viewer/upright.ts": "6ed708932773abf3340b764338ab880090890551a08771fecf4a481e72a3dcd1",
+    "viewer/proximity.ts": "5c804876a78c5bb890e6e3ac5b1ba90e76da810fb9adef92fef5c94b60725212",
+    "tools/collection.mjs": "5e922f135d78e59464b837ebdbafe43fb8b7f0c5c99a8d9b8b206fa41fd36abe",
+    "tools/collection.py": "da0a9af3b801f735e3535cd996f477aaaf174c32200944be8b9b6114d80f601a",
+    "tools/asset_library.py": "ba645c4f6e22e3ce3d0cff929bc57925bd298aa6da9f08f8d7e6df3433a297eb",
+    "tools/model_credits.py": "7ca21085c67f244314134320a68a98595b2a9d1da99bc8c2f3def6156e272fee",
+    "tools/check_library.py": "9f6b3f68a839a1f6b3df15ed88046ee7faf6e97d81a29462c68cfe5fa191aa86",
+    "tools/release.py": "507b13182e17ae053e8b121cce348d6e597be1dcb6a0e6c7c38c34c1ae64bea9",
+    "sources/wool0.bin": "ab9b576f821b9bf5207418861cf4b4a262cea241b6471ee28080a16c5770a080",
+    "sources/wool0.blend": "0197dadd731d491ae8cbe06d6af4d9e2297a5e9527f92ae5ab58e3ade3239ca8",
+    "sources/wool1.bin": "cac0f07b03eb0acf8bde66314b701a4d3b190df88f2a28ccfa4a6ef02c0104b7",
+    "sources/wool1.blend": "28baa837861a37382707bcf49a9abfd897e594374a672009f901064060e66c8d",
+    "sources/lemon.bin": "29fc42aa461a6eb534d06eda10360c0e9d84b618b3e16e8a3976b79bba5b3f6d",
+    "sources/lemon.blend": "b0c9d31e532d4e1384a2c2eb00f099656c228df12ad619594f035f479ae115c9",
+    "sources/banana.bin": "4ed2ff6b455f88349b4fe1bda50c6e65db82866c7b5a5424db5b6c547c8c3c58",
+    "sources/banana.blend": "caed798c46a8f28f5855e3f4c2765c3bb34c12cac6efe4e841a2cb9b5ffd1629",
+    "sources/dragon.bin": "9fd6e5e4d3c4fc88e3233c391c80ad427acaba508d363d895aeb0a8b7c75b8fa",
+    "sources/dragon.blend": "d2723dc3e7b09f9921bbed360a5223a5b6304a7a0437cc42ce06664d60f69e7b",
+    "sources/ripe-mango.bin": "334ba5920f46bfef15d7985d0369e134eea47ba51ce1a90141b9d4eee913b063",
+    "sources/ripe-mango.blend": "92b04644eb50ff729059cf05f503d8f708382d1bb8599c71021d02066007f658",
+    "sources/orange-slice.bin": "1611d97b203202d5abab451e963e144b4103057d13131d29e00fc4322ea57451",
+    "sources/orange-slice.blend": "2a39cf3db93dedc4dba2cfacc525b391838955bbc17f47b089b39569865c015d",
+    "sources/berry3.bin": "76a7bb0105d59adbcf1d6e121f4a0ab5069592aa1733df236eb4821641ead7f8",
+    "sources/berry3.blend": "b101bea34fc641bcdb1c5712ef303da65496c628880362184237b4f7d669a4d6",
+    "sources/avocado-scan.bin": "9775af09446705679343272e0ca6cd1aefd3730caa3e5406e348e23950eb35bb",
+    "sources/avocado-scan.blend": "6b970674b6e3204ce173b1099ad6cb0616fb8b603c997c30a87ed8705f1f2425",
+    "sources/ripe-peach.bin": "583a800ecf4ba42bf6cd83141d06aabd155329643c036fdb6a59f4250b9db7d7",
+    "sources/ripe-peach.blend": "1b78868bdc3bc3c9197ede1797cd70b12f036c08b9748a9df8d25c14829b570c",
+    "sources/grapes1.bin": "dacb3ec9a2cd342ffc036834220c1f861087ee87e4e3fa75c169b376bffa8a79",
+    "sources/grapes1.blend": "37572ee31b463b0fa7024598f41030e2d69e3318790a366377c5b9b11ba6feee",
+    "sources/pineapple1.bin": "1ff33913b39c88ea25de67336e6a40f9699fab6d8bba07267cde0e02379e9c77",
+    "sources/pineapple1.blend": "0f2b0b91ccba94983cb638c3281f0b49f0d3b2240414717861d4902cdb9eddcc",
+    "sources/coconut0.bin": "ae4e8ff743ed0da2f51101ecf717d1a614d54e4850a344edef16e09cdd7486e9",
+    "sources/coconut0.blend": "5a04e9a5796f4fe52ec5ce866e1493f86a2f5c06e56160968525895aa13de397",
+    "sources/watermelon-slice.bin": "58e147ba26f2e5b1abeb71ab2851815654952661e6722633454e955acd956df2",
+    "sources/watermelon-slice.blend": "516a3c28a5a14a5808c83da2355190dd2f7c0c07f917fc2c565095d3907b01a0",
+    "sources/cantaloupe-half.bin": "e9bd029095b3b30ffcecf98f325f919ec7d9dce540c69b7a87558cebbd770912",
+    "sources/cantaloupe-half.blend": "fb18baf4e14a02f9d90d3b4cf31f952eaf14f6359c1294b5ac44ef336692cf88",
+    "sources/honeydew-melon.bin": "0b0ca920f24ad1710b812fcc4e595b7802607c9e576852b410a049c8f48c2e7b",
+    "sources/honeydew-melon.blend": "47883602d4b8b9d9d3d7729dd697750414fd1261e764d8fd38430ea0520e74c4",
+    "sources/papaya-half.bin": "c2d1457e80e910041ff729a852176a49c2f097b8df346773786f8ae57ee9bd8a",
+    "sources/papaya-half.blend": "8651d68cc717a17f3dde276f423ee8b2b48307f29a7fd2fcc79f6901f8ba881b",
+    "sources/red-radish.bin": "7f36b35f09f5314088d96b3a731d9383d61c1de6e13bca4f86127454562116a6",
+    "sources/red-radish.blend": "9f8c3aa4021ae23f8dc1d9473b46e8b55f7655aa6240c45bfc92364d12684e6a",
+    "sources/green-broccoli-head.bin": "5a57f9ac2b440b3c7ae9b34b66b6ca214af66d66feb0c28d873acb7ebd3d7341",
+    "sources/green-broccoli-head.blend": "a540b90d979ba2e7ab4250fcfeaf347a20c8f74706ee172fd9866db5baaf848c",
+    "sources/purple-eggplant.bin": "435b7909dffd1b11b34c0bbae4a9fe49d2e10430df763f103ea1d42b54825f09",
+    "sources/purple-eggplant.blend": "7eccc957b81e479ca6662f59880770c1792946a90b59f97b53e8bbbcd4455324",
+    "sources/fresh-orange-carrot.bin": "8b5a7f7f741750ce5dc82b1daea0dee813ca760c5e29e813abb58fea82e5d099",
+    "sources/fresh-orange-carrot.blend": "ba223266914d1b47a3c37cfb5aa6c3dfb2bfc1c26aa103892a1975c773101639",
+    "sources/ripe-red-tomato.bin": "a6bbf1da8d24c4687cd4cb9b2562d6c3816673a95a98841e8cf40342bd349f77",
+    "sources/ripe-red-tomato.blend": "35eb67372dafc24adbbf8723678f53af1b327581b57db645a6a2d7e181c6a3d4",
+    "sources/red-bell-pepper.bin": "f2069b476f1c3cb2d8f927d6fc6dfe1e63da8fcb62759312cb5c15e014603173",
+    "sources/red-bell-pepper.blend": "1f0d2fd1a84ab174429cde26a2ecb358db56e5ee0ef14bae686d6c49b054fec1",
+    "sources/white-garlic-bulb.bin": "8f7f0009cbc8e8fc862f449dee26161f91753a0f268f78931e8a1cde4c10b9f3",
+    "sources/white-garlic-bulb.blend": "c72cb97eeef141178a3519511f58f9b28b28a9789f9ba7c15aecd45f68b880c7",
+    "sources/corn-on-the-cob.bin": "c8d83e6570444096c072756bad9d24d9327a56904c195bee3c88bac34255680e",
+    "sources/corn-on-the-cob.blend": "db411eced109e100b6ebc3a3e2c56f096d2f22a701aa9103d571c54c0bdc3245",
+    "sources/green-pear.bin": "6112491984e78949a31b977510a341d7f05f2df6de181c0264be5d42ff271d86",
+    "sources/green-pear.blend": "c90dbca95cc127e732157e1f8a6b2612f95161f904b3e31f8db3b3ac8e675d03",
+    "sources/purple-plum.bin": "772df4a8ad32661c98725eddf0ecc13e9facca60a4b78ee6e39626df949f62ae",
+    "sources/purple-plum.blend": "f76fbd2311590e881e3128599134469815bb4c33cfcf4a90ab7a5aac12b251c7",
+    "sources/purple-mangosteen.bin": "a849fbc026c38e1c02f7acffff9e22fc303cff57ffb1f5bce214a104d1da4275",
+    "sources/purple-mangosteen.blend": "efd21591bdf06f193ff3bc3513dacd86de2a19a15c064589fe992b0c7957dc58",
+    "sources/orange-persimmon.bin": "f16513e128b46ca9d23608bee5dd620162c94795225d7cd7b3adc47ec0c1ac7f",
+    "sources/orange-persimmon.blend": "9ad6150b01db71ae587a410c2916cc1e8bc9ce3e97ba93b991bdfaac4ad50337",
+    "sources/star-fruit.bin": "054682ab1db2d0c1cafb3baef5025c2aca1abce8cc551c5be2d84a6684316e40",
+    "sources/star-fruit.blend": "fca2e9c63a943fcdd0dc2502d9a5e4ba2dda125ba39357fb91bf55f9bb154144",
+    "sources/red-cherry-pair.bin": "698156a0931df1b4c9e7eabb28c6bd440dc47bf734bc80e0f7d6a9ab8355af7a",
+    "sources/red-cherry-pair.blend": "55e0d6e883bf20bcb0264fe922f86439df3e88406234836b74595a5a1b2d09b2",
+    "sources/fuzzy-kiwi-fruit.bin": "0848b62e83bd416961c7f4e6d99bd748ca9c7852a208ee450a5761f8e0c5dd61",
+    "sources/fuzzy-kiwi-fruit.blend": "e60479d331434b8edd3937a3fda94459e5819655a842629dd1da8501c5923b18",
+    "sources/ripe-blackberry.bin": "1b318ba9f1b76dc3735fa0fab5c234fda298ee9d84845c419b7b915e270b78e9",
+    "sources/ripe-blackberry.blend": "19180f764be1c0eead35e14306ed1b3ad8ac16f4c810afff499cea150b49f9ee",
+    "sources/spiky-durian.bin": "a1a3b2cacf7706aaaf4cf46b9e06feb36ec54c28a267c19c0572198b63bfc88a",
+    "sources/spiky-durian.blend": "9d2c22bdfcd5abde2a50cdd152fe52115e68f79a1381880a412d0b8005e6c749",
+    "sources/red-raspberry.bin": "6c0aba0f5c8fa2804ec8d4719526f76868b48cdc5323cc61c6b1f3abad3a6b39",
+    "sources/red-raspberry.blend": "58ade5703af99b268a8561886c99984fa8504f8ee4eec549e9c8b5aea0549510",
+    "sources/ginger.bin": "a9c574df78a7aa6255d91b89851a65c1de286f0c17be54e74adcca9f3bad3ab3",
+    "sources/ginger.blend": "759761d2880ef63dfd51ae14c74825307d0386efc1e5425402478f098951af71",
+    "sources/pomegranate.bin": "8d42bacd522d066dab71bf452c593eaeee1174ce8622b7a44b6de61c7fa49981",
+    "sources/pomegranate.blend": "6b36fbf5f3653f6ed49b2e0980c508465db92d94b7bdfa0cf5227044d4beddab",
+    "sources/savoy-cabbage.bin": "de18e24dc9b490fb9c66d785752a082d037cb8663d9565b52069acfa814d3f9f",
+    "sources/savoy-cabbage.blend": "446af3953e389382d4fa44640a0f13393ab95c00c319b024fc4347d2fa2ef4a6",
+    "sources/grapefruit-slice.bin": "446a63c8410e817b71049ad09f9d46b61095e0fa8bfb8aff879d7488d135be66",
+    "sources/grapefruit-slice.blend": "c6d7cad62baccc3098debc6ec8fb73de2f23490b755b6c0790a6907ce43abcd2",
+    "sources/lime.bin": "97a08ef8813fc9f51c1ea0ce4d056cf0875426be1d77ed46d3b8ce294d219cdc",
+    "sources/lime.blend": "f6d97c60ed8f8d06da30513ebbc0f86d5547716b141425febc614ad75470f6ff",
+    "sources/lychee.bin": "48ec88f9d7392aee05344e236fe0a844ab01befd7f51b12556e5434bc502c88c",
+    "sources/lychee.blend": "1dff7f59bb299615a162bc2ed5eb3cbab238cdd19a076aad4f7156506d31e174",
+    "sources/sweet-potato.bin": "c11ed2991a0b36636748ae974cc00502a41b06240f27b9ca4ca7c5d0f4432f71",
+    "sources/sweet-potato.blend": "3ef26978986fede354c43e569ebb4cdddb00bf9ea89f7a6db6bcd1af1a2160f5",
+    "sources/cauliflower.bin": "485608eb87b419200b870bcec1a94ab79949a9c6c6dfc451e35e96d81915c5e2",
+    "sources/cauliflower.blend": "9f73bd414c7ab07782824fd4bfe249e429800f6bd535185fcaffec17b0355a01",
+    "sources/fresno-chili.bin": "4dcb9bb8a36d8868786319a043ae79da9038e646bdb8bf6c14286f40ef17be59",
+    "sources/fresno-chili.blend": "7de7c2afbbae127b2036bc10b6849f5ac93c5620b58430d98e345e9048d4eb3b",
+    "sources/beetroot.bin": "af1ac960d073bcf8a3bbed7999fc35a41b91361f613b27499a86bf028369fec3",
+    "sources/beetroot.blend": "b3820f98889c041a0368e39f2ccdb8838ec2f8541ed7427670352c011dc3ecf6",
+    "sources/lettuce.bin": "e6f4a0ea7f3f5d00d495ffae4eafe1511c6b8b4b3bc9db8fa9892f8f44dc189d",
+    "sources/lettuce.blend": "54a5c233154bd2c466510ce979955e126005e04143b13f8c27965abdc037c794",
+    "sources/mushroom.bin": "9f75ee1b21174d1b1450f334d74bbe5fd64416b1632f9761b32ff0e3fd46bf3c",
+    "sources/mushroom.blend": "2eb0efdac03b5d473a5e04452d89839f81ab38a8bcb5a7ec32d55a271cbb5080",
+    "sources/guava.bin": "e7ff27035c43ad0f30ca6f3198a4792b899bce5c3019e77ea3511adad72da87f",
+    "sources/guava.blend": "777e64f44e9ed5b3688bf993d8c7de5521fc2315a24aab4cdc804fec8b120085",
+    "sources/nectarine.bin": "a0d2b53dba8fcec54ddeb12b3171e92857719f0f1f968017dba9b41bf8fe6089",
+    "sources/nectarine.blend": "795a2a27b7f54c643d0d437e20a6455b5058b8bd5984a1a1fe53783e9443c96a",
+    "sources/pomelo.bin": "d033f564bde3df60e24e6c60f60a8cfeac6dc8c989441b60f49d90b1bba5dfdc",
+    "sources/pomelo.blend": "1f8e7d2d50bc894f27fed2b63b248146020553eab7e8246492a4d289ee5ec133",
+    "sources/fig.bin": "53bbdc77188635eed368aef73a0f0c182c73300d7e397244f88b80a312e600a7",
+    "sources/fig.blend": "b9a7dcf28923d922cbab02029b76fbae385ad01321233ab90b225c7ff9518f50",
+    "sources/zucchini.bin": "e6c151167c271d63c2dc3053ac4133a82131ab1282f0c5d233dc709edc9b7270",
+    "sources/zucchini.blend": "caf1dba481bd24c62244ae1367844672cbb012eb8eab4135471afbef9496f76a",
+    "sources/cucumber.bin": "17e734d65b9ab70d38ffba53094aed3b09493ee85f0caa4c8fa469d67fc4aafd",
+    "sources/cucumber.blend": "e8f2093940f11d30484d4a5dda533c7932796b1cbfefd481b5294cb29df8b452",
+    "sources/large-orange-pumpkin.bin": "c223a63b61a541fd31559dea2ffe428c79bdfde5d618544c12b7adba2175b56c",
+    "sources/large-orange-pumpkin.blend": "cc6d25e00566c4f0b348116eacf85fac2ff3e496eaf438d1dec8e64a56a9b905",
+    "sources/globe-artichoke.bin": "aa79f885e40bd839a7d7757872dc9a06308e4850daf95d596e2b3f96b04b5000",
+    "sources/globe-artichoke.blend": "d9407bc85efe5c31da92baa90d76434b5da9df5016175295d2e019b62565ee33",
+    "sources/butternut-squash.bin": "9649f8d161e21bb8201f3977de01e9ce162bf9c1b05a51ad5e16e867b440995d",
+    "sources/butternut-squash.blend": "c7b1921dbffb35cb6994ee1ce5933d1fded5892ff476819d6e49ba6456700823",
+    "sources/white-turnip.bin": "edcef91ce807a181e34dea0518478da9f7d3a4cc4e1256cfb8795070b71edd31",
+    "sources/white-turnip.blend": "4ab7c5bf629b6d1a2be025ab68db4806083ee7fdd590e104e18a563d8a9d4ca0",
+    "sources/passion-fruit.bin": "b3f9de0e6af66876c142e52bd1947e0f33f5fc252b3aee0b026dc6f6d2fdc04c",
+    "sources/passion-fruit.blend": "77269695ec9dc179e1b4be30f6f7cacdce6fda3c88646731e6cb4199238dd9ed"
+  },
+  "archives": {
+    "felt-friends-1.0.0-rc.1-library.zip": "41308cdc9d076d1efc368189914cfbb55e26c4e99d0d7d771c6caf72090a6c75",
+    "felt-friends-1.0.0-rc.1-models-01.zip": "9c88a5588972c61009b0d054b5b429eb3bac077dc7e17d70724a720859a89a9c"
+  }
+}

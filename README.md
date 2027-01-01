@@ -38,3 +38,8 @@ The same folder contains `model.felt` for the web viewer.
 Run `npm ci`, then `npm run verify`. This checks the viewer, converts a sample model in a temporary folder, and rebuilds the viewer.
 
 See the [engineering guide](docs/engineering.md) for TypeScript, browser tests, and performance checks.
+
+## Bundle the Blender assets
+
+After changing an asset, follow the [release checklist](docs/release-plan.md).
+Run `npm run release:check` to see which inputs changed. Run `npm run release:build -- 1.0.0-rc.1` with a new version to build the downloads.

@@ -35,3 +35,8 @@ Review the cause of an increase before changing this limit. The separate walnut 
 
 The server streams files and caches assets with versioned filenames. Model files retain stable names.
 The browser checks their version before reuse. An unchanged model receives an HTTP 304 response without a body.
+
+## Asset changes
+
+The [release checklist](release-plan.md) applies to model, catalog, credit, pose, and export changes.
+The verification command compares the current inputs with the last complete bundle. It also tests archive splitting, overwrite protection and corruption detection.
