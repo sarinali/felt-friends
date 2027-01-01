@@ -1,0 +1,37 @@
+# Viewer development
+
+Use Node.js 22.22.3 or a newer version with native TypeScript support. Run commands from the repository root.
+
+1. Install the pinned dependencies with `npm ci`.
+2. Edit the TypeScript modules in `viewer/`.
+3. Run `npm run format`.
+4. Run `npm run verify`.
+5. If Chrome is installed, run `npm run test:browser`.
+
+The browser tests start temporary local servers. The converter test uses [Feltify](../tools/feltify/README.md) and a temporary folder.
+
+## Checks
+
+| Command | Scope |
+| --- | --- |
+| `npm run build` | Strict TypeScript, lint rules, and the production build |
+| `npm test` | Model paths, credits, animation, mesh data, file delivery, and bundle size |
+| `npm run verify` | Build, tests, sample conversion, and formatting |
+| `npm run test:faces` | Expressions on all characters |
+| `npm run test:browser` | Naming, links, keyboard input, credits, and mobile layout in Chrome |
+
+Keep the built files in `dist/` with the source changes. This lets people run the viewer without installing development tools.
+
+## Add a character
+
+Use the [typed catalog](../viewer/catalog.ts) and its imported lists. Keep existing IDs stable because motion and facial placement depend on them.
+Use the same slug for the Blender file, web mesh, and credit record.
+After a catalog change, run `npm run models` to update the [index](models.md).
+
+## Performance
+
+The test suite limits built JavaScript to 5.2 MB before compression. This allows about 5% growth over the first TypeScript build.
+Review the cause of an increase before changing this limit. The separate walnut texture and character downloads also affect load time.
+
+The server streams files and caches assets with versioned filenames. Model files retain stable names.
+The browser checks their version before reuse. An unchanged model receives an HTTP 304 response without a body.

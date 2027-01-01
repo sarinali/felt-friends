@@ -23,6 +23,6 @@ Feltify stops if either output exists. Use `-o` to choose another folder or `--f
 | `--orient X Y Z` | Rotate the mesh in degrees before conversion. |
 
 Open the resulting `.blend` file in Blender. The `.felt` file contains geometry and fiber data.
-The [viewer](../../viewer/wool.js) reads this format as `.bin`. Conversion does not add a character to the selector.
+The [viewer](../../viewer/wool.ts) reads this format as `.bin`. Conversion does not add a character to the selector.
 
 On macOS, double-click **Feltify.command** to choose a model in Finder.

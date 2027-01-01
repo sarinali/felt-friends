@@ -11,6 +11,10 @@ Open [Felt Studio](http://127.0.0.1:5188) and select **Produce**.
 
 Drag upward to lift a character. Select **How to play** for [all controls](docs/controls.md).
 
+Select **Credits** to search for a character, artist or source. The **Produce** menu also shows the credits for selected characters.
+
+In the Blender collection, open **Credits** in the Text Editor. Each character and its objects also store source details in Custom Properties.
+
 ## Turn a model into felt
 
 Install [uv](https://docs.astral.sh/uv/). On macOS or Linux, run this command with your model path.
@@ -32,3 +36,5 @@ The same folder contains `model.felt` for the web viewer.
 ## Verify a checkout
 
 Run `npm ci`, then `npm run verify`. This checks the viewer, converts a sample model in a temporary folder, and rebuilds the viewer.
+
+See the [engineering guide](docs/engineering.md) for TypeScript, browser tests, and performance checks.
