@@ -51,3 +51,5 @@ If the combined file reaches that limit, split the Blender library into multiple
 9. Download the published files and verify their checksums.
 
 The build never publishes, tags, or changes licenses. Review [itch.io](https://itch.io/docs/creators/quality-guidelines) or [Blendkit](https://www.blendkit.com/docs/licenses/) terms separately before using those platforms.
+
+See [GitHub upload instructions](upload-release.md) for draft creation and checksum verification.
