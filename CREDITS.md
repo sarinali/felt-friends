@@ -53,3 +53,13 @@ paprika3D optimized the CC BY 4.0 models for the web. Names in parentheses are a
 ### Web revisions
 
 The Blender files retain all 15 scan or source conversions. The viewer uses custom shapes for grapefruit, guava and pomelo. The other revisions adjust color or shape on lychee, nectarine, lettuce, Fresno chili, zucchini and cucumber. The script `refine_market.py` reads these six original conversions from `sources/market-base`.
+
+## Five additional Mint models
+
+Mint lists these models under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Felt Studio adds wool, faces, limbs, animation and collision shapes. We shortened the turnip root and smoothed the artichoke behind its face.
+
+- [Pumpkin](https://mint.gg/free-3d-models/large-orange-pumpkin)
+- [Artichoke](https://mint.gg/free-3d-models/globe-artichoke)
+- [Butternut squash](https://mint.gg/free-3d-models/butternut-squash)
+- [Turnip](https://mint.gg/free-3d-models/white-turnip)
+- [Passion fruit](https://mint.gg/free-3d-models/passion-fruit)
